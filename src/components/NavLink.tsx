@@ -14,8 +14,8 @@ export default function NavLink({
   href,
   label,
   className,
-  activeClassName,
-}: NavItem & { className: string; activeClassName: string }) {
+  inactiveClassName,
+}: NavItem & { className: string; inactiveClassName: string }) {
   const pathname = usePathname();
   const active = isActive(pathname, href);
 
@@ -23,7 +23,7 @@ export default function NavLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`${className} ${active ? activeClassName : ""}`}
+      className={`${className} ${active ? "bg-oliveira text-paper hover:bg-ink" : inactiveClassName}`}
     >
       {label}
     </Link>

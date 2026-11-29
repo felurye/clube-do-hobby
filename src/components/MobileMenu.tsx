@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import NavLink, { type NavItem } from "@/components/NavLink";
 
 const itemClass =
-  "flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-zinc-800 transition-colors hover:bg-zinc-900/5 dark:text-zinc-200 dark:hover:bg-white/10";
-const activeClass = "bg-oliveira text-paper";
+  "flex min-h-12 items-center rounded-xl px-4 text-base font-medium transition-colors";
+const inactiveClass = "text-zinc-800 hover:bg-zinc-900/5 dark:text-zinc-200 dark:hover:bg-white/10";
 
 type MobileMenuProps = {
   links: NavItem[];
@@ -91,7 +91,7 @@ export default function MobileMenu({ links, footer }: MobileMenuProps) {
               <ul className="flex flex-col gap-1">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <NavLink {...link} className={itemClass} activeClassName={activeClass} />
+                    <NavLink {...link} className={itemClass} inactiveClassName={inactiveClass} />
                   </li>
                 ))}
               </ul>

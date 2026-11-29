@@ -11,9 +11,10 @@ const roleLabel: Record<string, string> = {
   MEMBER: "membro",
 };
 
-const navLink =
-  "rounded-full px-3 py-2 font-medium text-zinc-700 transition-colors hover:bg-zinc-900/5 hover:text-ink dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-paper";
-const navLinkActive = "bg-oliveira text-paper hover:bg-oliveira hover:text-paper";
+const navLinkBase = "rounded-full px-3 py-2 font-medium transition-colors";
+const navLinkInactive =
+  "text-zinc-700 hover:bg-zinc-900/5 hover:text-ink dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-paper";
+const navLink = `${navLinkBase} ${navLinkInactive}`;
 
 const primaryButton =
   "rounded-full bg-ink font-medium text-paper transition hover:bg-zinc-800 active:scale-[0.97] dark:bg-paper dark:text-ink dark:hover:bg-zinc-200";
@@ -100,7 +101,7 @@ export default async function Header() {
       {/* Desktop */}
       <nav aria-label="Menu principal" className="hidden items-center gap-1 text-sm lg:flex">
         {links.map((link) => (
-          <NavLink key={link.href} {...link} className={navLink} activeClassName={navLinkActive} />
+          <NavLink key={link.href} {...link} className={navLinkBase} inactiveClassName={navLinkInactive} />
         ))}
         {user ? (
           <>
