@@ -20,10 +20,6 @@ export async function submitReviewAction(
   const indicacao = await prisma.indicacao.findUnique({ where: { id: indicacaoId } });
   if (!indicacao) return { error: "Indicação não encontrada." };
 
-  if (indicacao.authorId === session.user.id) {
-    return { error: "Você não pode avaliar a própria indicação." };
-  }
-
   const parsed = reviewSchema.safeParse({
     stars: formData.get("stars"),
     recommend: formData.get("recommend"),

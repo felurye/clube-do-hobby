@@ -49,7 +49,6 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
 
   const canEdit =
     session?.user?.id === indicacao.authorId || isModeratorOrAbove(session?.user?.role);
-  const isAuthor = session?.user?.id === indicacao.authorId;
   const myReview = indicacao.reviews.find((r) => r.authorId === session?.user?.id) ?? null;
 
   const infoRows = [
@@ -141,11 +140,9 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
         </div>
       </div>
 
-      {!isAuthor && (
-        <div className="rounded-[22px] bg-surface p-6 sm:p-7">
-          <ReviewForm indicacaoId={indicacao.id} existingReview={myReview} />
-        </div>
-      )}
+      <div className="rounded-[22px] bg-surface p-6 sm:p-7">
+        <ReviewForm indicacaoId={indicacao.id} existingReview={myReview} />
+      </div>
 
       <div className="flex flex-col gap-4">
         <h2 className="font-display text-2xl font-extrabold text-foreground">
