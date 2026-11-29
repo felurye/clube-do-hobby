@@ -48,7 +48,7 @@ export default async function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/register"
-              className="inline-flex min-h-[52px] items-center rounded-full bg-roma-400 px-7 py-3.5 font-semibold text-ink shadow-stamp transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-[52px] items-center rounded-full bg-roma-400 px-7 py-3.5 font-semibold text-ink shadow-stamp transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               Quero fazer parte
             </Link>
@@ -56,7 +56,7 @@ export default async function Home() {
               href="https://www.instagram.com/clubedohobby"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-2 border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper dark:border-paper dark:text-paper dark:hover:bg-paper dark:hover:text-ink"
+              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-2 border-ink px-6 py-3 font-semibold text-ink transition hover:bg-ink hover:text-paper active:scale-[0.98] dark:border-paper dark:text-paper dark:hover:bg-paper dark:hover:text-ink"
             >
               <InstagramIcon />
               @clubedohobby
@@ -137,7 +137,7 @@ export default async function Home() {
               <Link
                 key="indicacoes"
                 href="/indicacoes"
-                className="flex min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-roma-400 p-8 text-ink transition hover:-translate-y-0.5 hover:shadow-stamp"
+                className="flex min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-roma-400 p-8 text-ink transition hover:-translate-y-0.5 hover:shadow-stamp active:scale-[0.99]"
               >
                 <span className="self-start rounded-full bg-ink px-3 py-1 text-sm font-semibold uppercase tracking-[0.08em] text-paper">
                   Disponível
@@ -235,7 +235,7 @@ export default async function Home() {
               href="https://www.instagram.com/clubedohobby"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 font-semibold text-paper"
+              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 font-semibold text-paper transition hover:bg-zinc-800 active:scale-[0.98] dark:hover:bg-zinc-700"
             >
               <InstagramIcon />
               Seguir @clubedohobby
@@ -243,13 +243,23 @@ export default async function Home() {
           </div>
 
           {hasHighlights ? (
-            <Carousel itemClassName="min-w-[280px]">
+            <Carousel itemClassName="" gapClassName="gap-3" grow={false}>
               {[
                 ...posts.map((post) => (
-                  <InstagramEmbed key={post.id} url={post.url} caption={post.caption} />
+                  <InstagramEmbed
+                    key={post.id}
+                    url={post.url}
+                    caption={post.caption}
+                    thumbnailUrl={post.thumbnailUrl}
+                  />
                 )),
                 ...events.map((event) => (
-                  <InstagramEmbed key={event.id} url={event.url} caption={event.caption} />
+                  <InstagramEmbed
+                    key={event.id}
+                    url={event.url}
+                    caption={event.caption}
+                    thumbnailUrl={event.thumbnailUrl}
+                  />
                 )),
               ]}
             </Carousel>
@@ -293,13 +303,13 @@ export default async function Home() {
           <div className="relative flex flex-wrap gap-3.5">
             <Link
               href="/register"
-              className="inline-flex min-h-[52px] items-center rounded-full bg-paper px-7 py-3.5 font-semibold text-ink"
+              className="inline-flex min-h-[52px] items-center rounded-full bg-paper px-7 py-3.5 font-semibold text-ink transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               Criar conta
             </Link>
             <Link
               href="/login"
-              className="inline-flex min-h-[52px] items-center rounded-full border-2 border-paper px-6 py-3 font-semibold text-paper"
+              className="inline-flex min-h-[52px] items-center rounded-full border-2 border-paper px-6 py-3 font-semibold text-paper transition-colors hover:bg-paper/10 active:scale-[0.98]"
             >
               Já sou membro
             </Link>
@@ -316,12 +326,15 @@ export default async function Home() {
               href="https://www.instagram.com/clubedohobby"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-bold"
+              className="inline-flex min-h-11 items-center gap-2 font-bold transition-colors hover:text-roma-700 dark:hover:text-roma-300"
             >
               <InstagramIcon />
               Instagram
             </a>
-            <a href="#" className="inline-flex min-h-11 items-center gap-2 font-bold">
+            <a
+              href="#"
+              className="inline-flex min-h-11 items-center gap-2 font-bold transition-colors hover:text-roma-700 dark:hover:text-roma-300"
+            >
               <WhatsAppIcon />
               Grupo do WhatsApp [LINK]
             </a>
