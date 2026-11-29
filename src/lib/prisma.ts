@@ -20,6 +20,13 @@ function datasourceUrl() {
   if (!url.searchParams.has("connection_limit")) {
     url.searchParams.set("connection_limit", process.env.NODE_ENV === "production" ? "3" : "9");
   }
+  // O pooler as vezes demora mais de 10s (default) pra responder quando o
+  // banco estava "dormindo" (cold start do plano gratuito). Sem isso, essa
+  // demora de acordar o banco já estoura o timeout do pool antes mesmo de
+  // rodar a query, mesmo com conexões livres disponíveis.
+  if (!url.searchParams.has("pool_timeout")) {
+    url.searchParams.set("pool_timeout", "30");
+  }
   return url.toString();
 }
 
