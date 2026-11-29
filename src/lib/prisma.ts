@@ -9,8 +9,16 @@ function datasourceUrl() {
   // O endpoint "pooled" ja e um pooler externo com limite proprio (9 conexoes
   // no plano atual). Sem isso, o client calcula seu pool a partir do numero
   // de CPUs e estoura esse limite sozinho.
+  //
+  // Em producao, cada funcao serverless sobe seu proprio PrismaClient, entao
+  // o limite por instancia precisa ficar baixo para varias instancias
+  // concorrentes nao estourarem o limite do pooler. Em dev so existe um
+  // processo, e paginas que disparam 2-3 queries em paralelo (Promise.all)
+  // somadas ao Fast Refresh ja passam de 3 conexoes simultaneas, o que
+  // esgotava o pool e estourava o timeout de 10s quando o banco demorava
+  // a acordar (cold start).
   if (!url.searchParams.has("connection_limit")) {
-    url.searchParams.set("connection_limit", "3");
+    url.searchParams.set("connection_limit", process.env.NODE_ENV === "production" ? "3" : "9");
   }
   return url.toString();
 }
