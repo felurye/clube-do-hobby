@@ -69,33 +69,15 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* FAIXA: no celular, frases somem da direita pra nunca quebrar linha, com espaçamento equidistante */}
-      <div className="mt-8 bg-oliveira text-paper sm:mt-0 dark:bg-zinc-900">
-        <div className="mx-auto flex w-full max-w-6xl flex-nowrap items-center justify-between gap-x-4 overflow-hidden px-6 py-4 text-base font-semibold whitespace-nowrap uppercase tracking-[0.08em] sm:gap-x-8 sm:text-lg sm:tracking-[0.1em]">
+      <div id="faixa-do-clube" className="@container mt-8 bg-oliveira text-paper sm:mt-0 dark:bg-zinc-900">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-[min(2cqw,1.5rem)] py-[clamp(0.625rem,2cqw,1rem)] text-[min(2.1cqw,1.125rem)] leading-tight font-semibold whitespace-nowrap uppercase tracking-wide">
           <span>Fazer junto</span>
-          <span
-            className="hidden text-abacate min-[560px]:inline"
-            aria-hidden="true"
-          >
-            ✿
-          </span>
-          <span className="hidden min-[560px]:inline">
-            Indicar com confiança
-          </span>
-          <span
-            className="hidden text-abacate min-[880px]:inline"
-            aria-hidden="true"
-          >
-            ✿
-          </span>
-          <span className="hidden min-[880px]:inline">Trocar experiências</span>
-          <span
-            className="hidden text-abacate min-[1140px]:inline"
-            aria-hidden="true"
-          >
-            ✿
-          </span>
-          <span className="hidden min-[1140px]:inline">Conhecer gente</span>
+          <span className="text-abacate" aria-hidden="true">✿</span>
+          <span>Indicar com confiança</span>
+          <span className="text-abacate" aria-hidden="true">✿</span>
+          <span>Trocar experiências</span>
+          <span className="text-abacate" aria-hidden="true">✿</span>
+          <span>Conhecer gente</span>
         </div>
       </div>
 
