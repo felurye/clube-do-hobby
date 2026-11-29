@@ -85,7 +85,7 @@ export default function MobileMenu({ links, footer }: MobileMenuProps) {
           <nav
             id="mobile-menu"
             aria-label="Menu principal"
-            className="max-h-[75dvh] shrink-0 overflow-y-auto border-b-2 border-ink bg-background px-4 pb-6 pt-3 motion-safe:animate-[menu-in_200ms_var(--ease-out)] dark:border-zinc-700"
+            className="max-h-[75dvh] shrink-0 overflow-y-auto border-b border-line bg-background px-4 pb-6 pt-3 motion-safe:animate-[menu-in_200ms_var(--ease-out)]"
           >
             {links.length > 0 && (
               <ul className="flex flex-col gap-1">
