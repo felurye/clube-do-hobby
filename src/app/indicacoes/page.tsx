@@ -58,7 +58,7 @@ export default async function IndicacoesPage({
   };
 
   const chipClass = (active: boolean) =>
-    `inline-flex min-h-11 flex-none items-center rounded-full border-2 px-4 text-sm font-bold whitespace-nowrap transition-colors ${
+    `inline-flex min-h-11 flex-none items-center rounded-full border-2 px-4 text-sm font-bold whitespace-nowrap transition active:scale-[0.97] ${
       active
         ? "border-ink bg-ink text-paper"
         : "border-line text-foreground hover:border-zinc-400"
@@ -79,7 +79,7 @@ export default async function IndicacoesPage({
         </div>
         <Link
           href="/indicacoes/nova"
-          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-roma-400 px-5.5 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-roma-400 px-5.5 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
         >
           <svg
             width="18"
@@ -168,7 +168,7 @@ export default async function IndicacoesPage({
 
         <button
           type="submit"
-          className="min-h-11 flex-none rounded-full border-2 border-line px-5 text-sm font-bold text-foreground transition-colors hover:border-zinc-400 sm:self-start"
+          className="min-h-11 flex-none rounded-full border-2 border-line px-5 text-sm font-bold text-foreground transition hover:border-zinc-400 active:scale-[0.97] sm:self-start"
         >
           Filtrar
         </button>
@@ -191,7 +191,7 @@ export default async function IndicacoesPage({
             <Link
               key={indicacao.id}
               href={`/indicacoes/${indicacao.id}`}
-              className="flex flex-col overflow-hidden rounded-[22px] bg-surface transition hover:-translate-y-0.5 hover:shadow-stamp dark:hover:shadow-none dark:hover:ring-2 dark:hover:ring-roma-400"
+              className="flex flex-col overflow-hidden rounded-[22px] bg-surface transition hover:-translate-y-0.5 hover:shadow-stamp active:scale-[0.99] dark:hover:shadow-none dark:hover:ring-2 dark:hover:ring-roma-400"
             >
               <div className={`h-2.5 ${getCategoryBandClass(categoryIds, indicacao.categoryId)}`} />
               <div className="flex flex-1 flex-col gap-2.5 p-5">

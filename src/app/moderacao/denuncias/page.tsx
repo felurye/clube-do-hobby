@@ -71,7 +71,7 @@ export default async function DenunciasPage() {
                       ? "Remover esta indicação? Avaliações e comentários dela também serão apagados."
                       : "Remover este comentário?"
                   }
-                  className="rounded-md border border-red-400 px-3 py-1.5 text-sm font-medium text-red-700 dark:text-red-400"
+                  className="inline-flex min-h-11 items-center rounded-md border border-red-400 px-3 text-sm font-medium text-red-700 transition hover:bg-red-50 active:scale-[0.97] dark:text-red-400 dark:hover:bg-red-950"
                 >
                   Remover conteúdo
                 </ConfirmSubmitButton>
@@ -81,7 +81,7 @@ export default async function DenunciasPage() {
                 <input type="hidden" name="resolution" value="dismiss" />
                 <button
                   type="submit"
-                  className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
+                  className="inline-flex min-h-11 items-center rounded-md border border-zinc-300 px-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-900/5 active:scale-[0.97] dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-white/10"
                 >
                   Descartar denúncia
                 </button>

@@ -61,7 +61,7 @@ export default function MobileMenu({ links, footer }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Fechar menu" : "Abrir menu"}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-zinc-900/5 dark:text-paper dark:hover:bg-white/10"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:bg-zinc-900/5 active:scale-[0.97] dark:text-paper dark:hover:bg-white/10"
       >
         <svg
           viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export default function MobileMenu({ links, footer }: MobileMenuProps) {
           <nav
             id="mobile-menu"
             aria-label="Menu principal"
-            className="max-h-[75dvh] shrink-0 overflow-y-auto border-b-2 border-ink bg-background px-4 pb-6 pt-3 dark:border-zinc-700"
+            className="max-h-[75dvh] shrink-0 overflow-y-auto border-b-2 border-ink bg-background px-4 pb-6 pt-3 motion-safe:animate-[menu-in_200ms_var(--ease-out)] dark:border-zinc-700"
           >
             {links.length > 0 && (
               <ul className="flex flex-col gap-1">
@@ -103,7 +103,7 @@ export default function MobileMenu({ links, footer }: MobileMenuProps) {
             tabIndex={-1}
             aria-hidden="true"
             onClick={() => setOpenOn(null)}
-            className="flex-1 cursor-default bg-ink/40 backdrop-blur-[2px]"
+            className="flex-1 cursor-default bg-ink/40 backdrop-blur-[2px] motion-safe:animate-[fade-in_200ms_var(--ease-out)]"
           />
         </div>
       )}

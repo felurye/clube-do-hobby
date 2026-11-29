@@ -93,6 +93,11 @@
   --accent: var(--color-roma-400);
   --accent-ink: var(--color-roma-700);
   color-scheme: light;
+
+  /* Tokens de movimento (ver DESIGN.md) */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* entradas e respostas */
+  --ease-in: cubic-bezier(0.3, 0, 1, 1); /* saídas */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* movimento dentro da tela */
 }
 
 /*
@@ -184,4 +189,37 @@
   outline: 2px solid var(--color-roma-500);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Entrada do menu móvel e de overlays leves (ver MobileMenu.tsx) */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Movimento reduzido: troca deslocamento e zoom por nada, sem desligar indicadores funcionais */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

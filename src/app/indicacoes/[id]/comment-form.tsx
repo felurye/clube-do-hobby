@@ -32,7 +32,7 @@ export default function CommentForm({ indicacaoId }: { indicacaoId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-full border-2 border-line px-4 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-zinc-400 disabled:opacity-60"
+        className="self-start rounded-full border-2 border-line px-4 py-2.5 text-sm font-bold text-foreground transition hover:border-zinc-400 active:scale-[0.97] disabled:opacity-60"
       >
         {pending ? "Enviando..." : "Comentar"}
       </button>

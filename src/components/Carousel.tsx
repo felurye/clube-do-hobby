@@ -4,20 +4,24 @@ import { useEffect, useRef, useState } from "react";
 
 type CarouselProps = {
   children: React.ReactNode[];
-  /** Largura mínima de cada item antes da fileira virar carrossel (o item cresce para preencher o espaço quando sobra). */
+  /** Largura mínima de cada item antes da fileira virar carrossel (o item cresce para preencher o espaço quando sobra, a menos que `grow` seja false). */
   itemClassName?: string;
   gapClassName?: string;
+  /** false deixa os itens com largura fixa (nunca esticam), para tiras compactas como a de posts do Instagram. */
+  grow?: boolean;
 };
 
 /**
  * Fileira de cards que vira carrossel com botões sempre que o conteúdo não cabe
- * numa linha só (os itens crescem para preencher o espaço quando sobra, então
- * em telas largas isso já funciona como uma grade comum, sem botões).
+ * numa linha só. Por padrão os itens crescem para preencher o espaço quando
+ * sobra, então em telas largas isso já funciona como uma grade comum, sem
+ * botões; com `grow={false}` eles mantêm a largura de `itemClassName`.
  */
 export default function Carousel({
   children,
   itemClassName = "min-w-[260px]",
   gapClassName = "gap-5",
+  grow = true,
 }: CarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -58,7 +62,10 @@ export default function Carousel({
         className={`flex snap-x snap-mandatory ${gapClassName} overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         {children.map((child, index) => (
-          <div key={index} className={`flex-1 shrink-0 snap-start ${itemClassName}`}>
+          <div
+            key={index}
+            className={`${grow ? "flex-1" : "flex-none"} shrink-0 snap-start ${itemClassName}`}
+          >
             {child}
           </div>
         ))}
@@ -69,7 +76,7 @@ export default function Carousel({
           type="button"
           onClick={() => scroll(-1)}
           aria-label="Ver itens anteriores"
-          className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-2 border-foreground bg-surface text-foreground shadow-stamp"
+          className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-2 border-foreground bg-surface text-foreground shadow-stamp transition-transform hover:scale-105 active:scale-95"
         >
           <ArrowIcon direction="left" />
         </button>
@@ -79,7 +86,7 @@ export default function Carousel({
           type="button"
           onClick={() => scroll(1)}
           aria-label="Ver mais itens"
-          className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-2 border-foreground bg-surface text-foreground shadow-stamp"
+          className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-2 border-foreground bg-surface text-foreground shadow-stamp transition-transform hover:scale-105 active:scale-95"
         >
           <ArrowIcon direction="right" />
         </button>

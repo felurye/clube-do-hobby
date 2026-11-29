@@ -25,7 +25,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="Alternar entre tema claro e escuro"
       title="Alternar tema"
-      className="inline-flex h-11 w-11 items-center lg:h-9 lg:w-9 justify-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-900/5 hover:text-ink dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-paper"
+      className="inline-flex h-11 w-11 items-center lg:h-9 lg:w-9 justify-center rounded-full text-zinc-700 transition hover:bg-zinc-900/5 hover:text-ink active:scale-[0.97] dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-paper"
     >
       {/* Lua no tema claro (ir para o escuro), sol no tema escuro (ir para o claro) */}
       <svg

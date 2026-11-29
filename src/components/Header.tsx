@@ -16,9 +16,9 @@ const navLink =
 const navLinkActive = "bg-oliveira text-paper hover:bg-oliveira hover:text-paper";
 
 const primaryButton =
-  "rounded-full bg-ink font-medium text-paper transition-colors hover:bg-zinc-800 dark:bg-paper dark:text-ink dark:hover:bg-zinc-200";
+  "rounded-full bg-ink font-medium text-paper transition hover:bg-zinc-800 active:scale-[0.97] dark:bg-paper dark:text-ink dark:hover:bg-zinc-200";
 const outlineButton =
-  "rounded-full border-2 border-ink font-medium text-ink transition-colors hover:bg-ink hover:text-paper dark:border-paper dark:text-paper dark:hover:bg-paper dark:hover:text-ink";
+  "rounded-full border-2 border-ink font-medium text-ink transition hover:bg-ink hover:text-paper active:scale-[0.97] dark:border-paper dark:text-paper dark:hover:bg-paper dark:hover:text-ink";
 
 export default async function Header() {
   const session = await auth();

@@ -22,7 +22,7 @@ export default function ReportButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-9 items-center text-xs font-semibold text-zinc-600 underline dark:text-zinc-400"
+        className="inline-flex min-h-9 items-center text-xs font-semibold text-zinc-600 underline transition-colors hover:text-foreground dark:text-zinc-400 dark:hover:text-paper"
       >
         Denunciar
       </button>
@@ -46,14 +46,14 @@ export default function ReportButton({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full border-2 border-red-400 px-3 py-2 text-xs font-bold text-red-700 disabled:opacity-60 dark:text-red-400"
+          className="rounded-full border-2 border-red-400 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-50 active:scale-[0.97] disabled:opacity-60 dark:text-red-400 dark:hover:bg-red-950"
         >
           {pending ? "Enviando..." : "Enviar denúncia"}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="px-2 py-2 text-xs font-semibold text-zinc-600 dark:text-zinc-400"
+          className="px-2 py-2 text-xs font-semibold text-zinc-600 transition hover:text-foreground active:scale-[0.97] dark:text-zinc-400 dark:hover:text-paper"
         >
           Cancelar
         </button>

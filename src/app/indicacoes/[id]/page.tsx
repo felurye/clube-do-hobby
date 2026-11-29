@@ -65,7 +65,7 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-6 py-10 sm:py-14">
       <Link
         href="/indicacoes"
-        className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-600 hover:text-foreground dark:text-zinc-400"
+        className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400 dark:hover:text-paper"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6" />
@@ -95,7 +95,7 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
             {canEdit && (
               <Link
                 href={`/indicacoes/${indicacao.id}/editar`}
-                className="shrink-0 rounded-full border-2 border-line px-5 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-zinc-400"
+                className="shrink-0 rounded-full border-2 border-line px-5 py-2.5 text-sm font-bold text-foreground transition hover:border-zinc-400 active:scale-[0.97]"
               >
                 Editar
               </Link>

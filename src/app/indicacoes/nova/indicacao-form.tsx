@@ -27,7 +27,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
   return (
     <form
       action={formAction}
-      className="mt-6 flex flex-col gap-4 rounded-xl border border-zinc-200 p-6 dark:border-zinc-800"
+      className="mt-6 flex flex-col gap-4 rounded-xl border border-line p-6"
     >
       <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
         Nome
@@ -38,7 +38,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
           maxLength={120}
           value={fields.title}
           onChange={(e) => setField("title", e.target.value)}
-          className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+          className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
         />
       </label>
 
@@ -49,7 +49,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
           required
           value={fields.categoryId}
           onChange={(e) => setField("categoryId", e.target.value)}
-          className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+          className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
         >
           <option value="">Selecione...</option>
           {categories.map((category) => (
@@ -70,7 +70,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
           placeholder="O que essa pessoa/empresa/lugar faz, e por que voce indica"
           value={fields.description}
           onChange={(e) => setField("description", e.target.value)}
-          className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+          className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
         />
       </label>
 
@@ -83,7 +83,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
             maxLength={200}
             value={fields.address}
             onChange={(e) => setField("address", e.target.value)}
-            className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
@@ -95,7 +95,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
             placeholder="Bairro"
             value={fields.neighborhood}
             onChange={(e) => setField("neighborhood", e.target.value)}
-            className="mb-1 rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="mb-1 rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
           />
           <input
             name="city"
@@ -104,7 +104,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
             placeholder="Cidade"
             value={fields.city}
             onChange={(e) => setField("city", e.target.value)}
-            className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
@@ -115,7 +115,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
             maxLength={200}
             value={fields.phone}
             onChange={(e) => setField("phone", e.target.value)}
-            className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
@@ -127,7 +127,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
             placeholder="@usuario"
             value={fields.instagram}
             onChange={(e) => setField("instagram", e.target.value)}
-            className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
           />
         </label>
       </div>
@@ -153,7 +153,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
             type="submit"
             name="confirmedDuplicate"
             value="true"
-            className="self-start rounded-md border border-amber-400 px-3 py-1.5 font-medium"
+            className="self-start rounded-md border border-amber-400 px-3 py-2.5 font-medium transition hover:bg-amber-100 active:scale-[0.97] dark:hover:bg-amber-900"
           >
             Não é a mesma, cadastrar assim mesmo
           </button>
@@ -165,7 +165,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
         name="confirmedDuplicate"
         value="false"
         disabled={pending}
-        className="mt-2 self-start rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white disabled:opacity-60 dark:bg-zinc-50 dark:text-zinc-900"
+        className="mt-2 inline-flex min-h-11 items-center self-start rounded-full bg-zinc-900 px-5 text-sm font-medium text-white transition hover:bg-zinc-800 active:scale-[0.97] disabled:opacity-60 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
       >
         {pending ? "Salvando..." : "Cadastrar indicação"}
       </button>

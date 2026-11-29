@@ -15,7 +15,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
       <aside className="relative flex min-h-[22rem] flex-1 basis-[26rem] flex-col justify-between overflow-hidden bg-oliveira p-8 text-paper sm:p-12">
         <Link
           href="/"
-          className="relative z-10 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em]"
+          className="relative z-10 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em] transition-opacity hover:opacity-80"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
@@ -79,7 +79,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
               href="/register"
               role="tab"
               aria-selected="false"
-              className="flex min-h-11 items-center justify-center rounded-full text-sm font-bold text-zinc-600 dark:text-zinc-300"
+              className="flex min-h-11 items-center justify-center rounded-full text-sm font-bold text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-300 dark:hover:text-paper"
             >
               Criar conta
             </Link>
@@ -117,7 +117,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
             <button
               type="submit"
               disabled={pending}
-              className="mt-1.5 inline-flex min-h-14 items-center justify-center rounded-full bg-roma-400 text-lg font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              className="mt-1.5 inline-flex min-h-14 items-center justify-center rounded-full bg-roma-400 text-lg font-bold text-ink transition-transform hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60"
             >
               {pending ? "Entrando..." : "Entrar"}
             </button>
