@@ -77,6 +77,12 @@ export async function resolveReportAction(formData: FormData) {
     });
   }
 
+  console.info("[moderacao] denuncia resolvida", {
+    reportId,
+    resolution,
+    moderatorId: session!.user.id,
+  });
+
   revalidatePath("/moderacao/denuncias");
   revalidatePath("/indicacoes");
 }

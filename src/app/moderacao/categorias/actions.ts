@@ -42,6 +42,8 @@ export async function addCategoryAction(
     throw error;
   }
 
+  console.info("[moderacao] categoria criada", { slug, moderatorId: session!.user.id });
+
   revalidatePath("/moderacao/categorias");
   revalidatePath("/indicacoes");
   return null;
