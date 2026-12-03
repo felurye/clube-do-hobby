@@ -1,9 +1,11 @@
 "use server";
 
 import { Prisma } from "@prisma/client";
+import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
 import { registerSchema } from "@/lib/validation";
+import { checkRateLimit } from "@/lib/rateLimit";
 import { signIn } from "@/auth";
 
 export type RegisterResult = { error: string } | never;
@@ -12,6 +14,11 @@ export async function registerAction(
   _prevState: { error: string } | null,
   formData: FormData,
 ): Promise<{ error: string } | null> {
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (!checkRateLimit(`register:${ip}`, 5, 60_000)) {
+    return { error: "Muitas tentativas. Aguarde um minuto e tente de novo." };
+  }
+
   const parsed = registerSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
