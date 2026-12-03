@@ -52,6 +52,12 @@ export async function createCommentAction(
   }
 
   const indicacaoId = String(formData.get("indicacaoId") ?? "");
+  const indicacao = await prisma.indicacao.findUnique({
+    where: { id: indicacaoId },
+    select: { id: true },
+  });
+  if (!indicacao) return { error: "Indicação não encontrada." };
+
   const parsed = commentSchema.safeParse({ body: formData.get("body") });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };

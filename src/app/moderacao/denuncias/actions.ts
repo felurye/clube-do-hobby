@@ -18,8 +18,19 @@ export async function createReportAction(
   }
 
   const targetType = formData.get("targetType") === "COMMENT" ? "COMMENT" : "INDICACAO";
-  const indicacaoId = targetType === "INDICACAO" ? String(formData.get("targetId") ?? "") : undefined;
-  const commentId = targetType === "COMMENT" ? String(formData.get("targetId") ?? "") : undefined;
+  const targetId = String(formData.get("targetId") ?? "");
+
+  const targetExists = targetId
+    ? targetType === "INDICACAO"
+      ? await prisma.indicacao.findUnique({ where: { id: targetId }, select: { id: true } })
+      : await prisma.comment.findUnique({ where: { id: targetId }, select: { id: true } })
+    : null;
+  if (!targetExists) {
+    return { error: "O conteúdo denunciado não existe mais." };
+  }
+
+  const indicacaoId = targetType === "INDICACAO" ? targetId : undefined;
+  const commentId = targetType === "COMMENT" ? targetId : undefined;
 
   const parsed = reportSchema.safeParse({ reason: formData.get("reason") });
   if (!parsed.success) {
