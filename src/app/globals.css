@@ -212,6 +212,16 @@
   }
 }
 
+/* Faixa de fotos de eventos que percorre a seção sozinha (ver EventsMarquee.tsx) */
+@keyframes events-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Movimento reduzido: troca deslocamento e zoom por nada, sem desligar indicadores funcionais */
 @media (prefers-reduced-motion: reduce) {
   *,

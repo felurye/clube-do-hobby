@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { hasAtLeastRole } from "@/lib/roles";
 
 const protectedRoutes: { prefix: string; minRole: "MEMBER" | "MODERATOR" | "ADMIN" }[] = [
-  { prefix: "/admin", minRole: "ADMIN" },
   { prefix: "/moderacao", minRole: "MODERATOR" },
   { prefix: "/indicacoes", minRole: "MEMBER" },
 ];
@@ -29,5 +28,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/admin/:path*", "/moderacao/:path*", "/indicacoes", "/indicacoes/:path*"],
+  matcher: ["/moderacao/:path*", "/indicacoes", "/indicacoes/:path*"],
 };

@@ -34,7 +34,6 @@ export default async function Header() {
         { href: "/moderacao/categorias", label: "Categorias" },
       );
     }
-    if (user.role === "ADMIN") links.push({ href: "/admin/destaques", label: "Admin" });
   }
 
   const userAvatar = user && (

@@ -25,11 +25,6 @@ enum ReportStatus {
   DISMISSED
 }
 
-enum HighlightKind {
-  POST
-  EVENT
-}
-
 model User {
   id           String   @id @default(cuid())
   name         String
@@ -44,25 +39,8 @@ model User {
   reportsFiled     Report[]      @relation("ReportsFiled")
   reportsResolved  Report[]      @relation("ReportsResolved")
   categoriesCreated Category[]
-  highlightsCreated InstagramHighlight[]
 
   @@map("users")
-}
-
-model InstagramHighlight {
-  id           String        @id @default(cuid())
-  url          String
-  kind         HighlightKind
-  caption      String?
-  thumbnailUrl String?
-  position     Int           @default(0)
-  createdAt    DateTime      @default(now())
-
-  createdById String
-  createdBy   User   @relation(fields: [createdById], references: [id])
-
-  @@index([kind, position])
-  @@map("instagram_highlights")
 }
 
 model Category {

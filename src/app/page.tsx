@@ -1,54 +1,39 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import InstagramEmbed from "@/components/InstagramEmbed";
 import Logo, { Flower } from "@/components/Logo";
 import Carousel from "@/components/Carousel";
+import EventsMarquee from "@/components/EventsMarquee";
 
 const eyebrow =
   "text-sm font-semibold uppercase tracking-[0.08em] text-roma-700 dark:text-roma-300";
 
-export default async function Home() {
-  const [posts, events] = await Promise.all([
-    prisma.instagramHighlight.findMany({
-      where: { kind: "POST" },
-      orderBy: { position: "asc" },
-    }),
-    prisma.instagramHighlight.findMany({
-      where: { kind: "EVENT" },
-      orderBy: { position: "asc" },
-    }),
-  ]).catch((error) => {
-    console.error("Falha ao carregar destaques do Instagram:", error);
-    return [[], []] as const;
-  });
-
-  const hasHighlights = posts.length > 0 || events.length > 0;
-
+export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <h1 className="sr-only">Clube do Hobby</h1>
 
-      {/* HERO */}
+      {/* HERO: o texto (título, descrição, botões) sempre aparece. Só a
+          logo grande some abaixo de lg (1024px), pra evitar a quebra de
+          colunas virando duas fileiras empilhadas numa tela estreita. */}
       <section
-        id="topo"
-        className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-14 px-6 py-12 sm:py-20"
+        id="hero"
+        className="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 px-6 py-12 sm:py-20 lg:flex-row lg:gap-20 lg:py-20 lg:min-h-[85vh]"
       >
-        <div className="flex min-w-0 flex-1 basis-[28rem] flex-col gap-7">
+        <div className="flex min-w-0 flex-1 basis-[32rem] flex-col gap-8">
           <p className={eyebrow}>Comunidade · Indicações · Encontros</p>
           <h2 className="font-display text-[clamp(2.75rem,6vw,5rem)] leading-[1.02] font-black text-foreground [font-variation-settings:'SOFT'_100,'WONK'_1]">
             Um clube para quem leva o tempo livre{" "}
             <span className="text-roma-700 dark:text-roma-300">a sério.</span>
           </h2>
-          <p className="max-w-[34em] text-lg text-zinc-700 dark:text-zinc-300">
+          <p className="max-w-[36em] text-xl text-zinc-700 dark:text-zinc-300">
             O Clube do Hobby reúne pessoas que gostam de fazer, aprender e
             trocar. A comunidade nasceu no Instagram e no WhatsApp e agora ganha
             uma casa própria, com indicações de profissionais, lugares e
             empresas avaliadas pelos próprios membros.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-4">
             <Link
               href="/register"
-              className="inline-flex min-h-[52px] items-center rounded-full bg-roma-400 px-7 py-3.5 font-semibold text-ink shadow-stamp transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              className="inline-flex min-h-16 items-center rounded-full bg-roma-400 px-8 py-4 text-lg font-semibold text-ink shadow-stamp transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               Quero fazer parte
             </Link>
@@ -56,7 +41,7 @@ export default async function Home() {
               href="https://www.instagram.com/clubedohobby"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-2 border-ink px-6 py-3 font-semibold text-ink transition hover:bg-ink hover:text-paper active:scale-[0.98] dark:border-paper dark:text-paper dark:hover:bg-paper dark:hover:text-ink"
+              className="inline-flex min-h-16 items-center gap-2.5 rounded-full border-2 border-ink px-7 py-4 text-lg font-semibold text-ink transition hover:bg-ink hover:text-paper active:scale-[0.98] dark:border-paper dark:text-paper dark:hover:bg-paper dark:hover:text-ink"
             >
               <InstagramIcon />
               @clubedohobby
@@ -64,12 +49,12 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-1 basis-[26rem] justify-center">
-          <Logo variant="stacked" className="text-6xl" />
+        <div className="hidden min-w-0 flex-1 basis-[28rem] justify-center lg:flex">
+          <Logo variant="stacked" className="text-8xl" />
         </div>
       </section>
 
-      <div id="faixa-do-clube" className="@container mt-8 bg-oliveira text-paper sm:mt-0 dark:bg-zinc-900">
+      <div id="faixa-do-clube" className="@container mt-8 bg-oliveira text-paper lg:mt-0 dark:bg-zinc-900">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-[min(2cqw,1.5rem)] py-[clamp(0.625rem,2cqw,1rem)] text-[min(2.1cqw,1.125rem)] leading-tight font-semibold whitespace-nowrap uppercase tracking-wide">
           <span>Fazer junto</span>
           <span className="text-abacate" aria-hidden="true">✿</span>
@@ -153,6 +138,7 @@ export default async function Home() {
             {[
               <Link
                 key="indicacoes"
+                id="destaque-indicacoes"
                 href="/indicacoes"
                 className="flex h-full min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-roma-400 p-8 text-ink transition hover:-translate-y-0.5 hover:shadow-stamp active:scale-[0.99]"
               >
@@ -170,6 +156,7 @@ export default async function Home() {
               </Link>,
               <FeatureCard
                 key="eventos"
+                id="destaque-eventos"
                 title="Eventos"
                 titleClassName="text-oliveira dark:text-abacate"
               >
@@ -178,6 +165,7 @@ export default async function Home() {
               </FeatureCard>,
               <FeatureCard
                 key="vendas"
+                id="destaque-vendas"
                 title="Vendas"
                 titleClassName="text-cacau dark:text-bombom"
               >
@@ -186,6 +174,7 @@ export default async function Home() {
               </FeatureCard>,
               <FeatureCard
                 key="livro"
+                id="destaque-livro"
                 title="Clube do Livro"
                 titleClassName="text-roma-700 dark:text-roma-300"
               >
@@ -287,54 +276,12 @@ export default async function Home() {
             </a>
           </div>
 
-          {hasHighlights ? (
-            <Carousel itemClassName="" gapClassName="gap-3" grow={false}>
-              {[
-                ...posts.map((post) => (
-                  <InstagramEmbed
-                    key={post.id}
-                    url={post.url}
-                    caption={post.caption}
-                    thumbnailUrl={post.thumbnailUrl}
-                  />
-                )),
-                ...events.map((event) => (
-                  <InstagramEmbed
-                    key={event.id}
-                    url={event.url}
-                    caption={event.caption}
-                    thumbnailUrl={event.thumbnailUrl}
-                  />
-                )),
-              ]}
-            </Carousel>
-          ) : (
-            <Carousel itemClassName="min-w-[220px]">
-              {[
-                <PlaceholderTile key="1" bg="bg-bombom" text="text-[#4a2620]">
-                  [Post do Instagram — colado pelo admin]
-                </PlaceholderTile>,
-                <PlaceholderTile key="2" bg="bg-abacate" text="text-[#333016]">
-                  [Post do Instagram — colado pelo admin]
-                </PlaceholderTile>,
-                <PlaceholderTile key="3" bg="bg-cacau" text="text-paper">
-                  [Evento em destaque — colado pelo admin]
-                </PlaceholderTile>,
-                <PlaceholderTile
-                  key="4"
-                  bg="bg-background dark:bg-zinc-800"
-                  text="text-zinc-700 dark:text-zinc-300"
-                >
-                  [Post do Instagram — colado pelo admin]
-                </PlaceholderTile>,
-              ]}
-            </Carousel>
-          )}
+          <EventsMarquee />
         </div>
       </section>
 
       {/* CTA */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-28">
+      <section id="vem-pro-clube" className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-28">
         <div className="relative flex flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[40px] bg-oliveira px-8 py-10 text-paper sm:px-16 sm:py-20 dark:bg-zinc-900">
           <Flower className="pointer-events-none absolute -right-10 -top-10 h-60 w-60 text-abacate opacity-90" />
           <div className="relative flex min-w-0 flex-1 basis-[26rem] flex-col gap-3.5">
@@ -364,7 +311,7 @@ export default async function Home() {
       </section>
 
       {/* RODAPÉ */}
-      <footer className="border-t border-line">
+      <footer id="rodape" className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-12">
           <Logo className="text-3xl" />
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-base">
@@ -405,16 +352,18 @@ export default async function Home() {
 }
 
 function FeatureCard({
+  id,
   title,
   titleClassName,
   children,
 }: {
+  id?: string;
   title: string;
   titleClassName: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-full min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-background p-8 dark:bg-zinc-800">
+    <div id={id} className="flex h-full min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-background p-8 dark:bg-zinc-800">
       <span className="self-start rounded-full bg-suspiro px-3 py-1 text-sm font-semibold uppercase tracking-[0.08em] text-roma-800 dark:bg-roma-900 dark:text-roma-100">
         Em breve
       </span>
@@ -453,26 +402,6 @@ function Step({
         <span className="text-zinc-700 dark:text-zinc-300">{children}</span>
       </div>
     </li>
-  );
-}
-
-function PlaceholderTile({
-  bg,
-  text,
-  className = "",
-  children,
-}: {
-  bg: string;
-  text: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={`flex aspect-[4/5] items-center justify-center rounded-[20px] p-6 text-center text-sm ${bg} ${text} ${className}`}
-    >
-      {children}
-    </div>
   );
 }
 
