@@ -1,5 +1,6 @@
 "use server";
 
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
 import { registerSchema } from "@/lib/validation";
@@ -29,9 +30,19 @@ export async function registerAction(
   }
 
   const passwordHash = await hashPassword(password);
-  await prisma.user.create({
-    data: { name, email, passwordHash },
-  });
+  try {
+    await prisma.user.create({
+      data: { name, email, passwordHash },
+    });
+  } catch (error) {
+    // Duas pessoas registrando o mesmo e-mail ao mesmo tempo: ambas passam
+    // pelo findUnique antes de qualquer uma criar a conta, entao so o
+    // constraint unico do banco pega a segunda tentativa.
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return { error: "Ja existe uma conta com esse e-mail." };
+    }
+    throw error;
+  }
 
   await signIn("credentials", { email, password, redirectTo: "/" });
   return null;

@@ -1,5 +1,6 @@
 "use server";
 
+import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -27,9 +28,19 @@ export async function addCategoryAction(
     return { error: "Essa categoria ja existe." };
   }
 
-  await prisma.category.create({
-    data: { name: parsed.data.name, slug, createdById: session!.user.id },
-  });
+  try {
+    await prisma.category.create({
+      data: { name: parsed.data.name, slug, createdById: session!.user.id },
+    });
+  } catch (error) {
+    // Dois moderadores cadastrando a mesma categoria ao mesmo tempo: os dois
+    // passam pelo findUnique antes de qualquer um criar, entao so o
+    // constraint unico do slug pega a segunda tentativa.
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return { error: "Essa categoria ja existe." };
+    }
+    throw error;
+  }
 
   revalidatePath("/moderacao/categorias");
   revalidatePath("/indicacoes");
