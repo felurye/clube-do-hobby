@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { slugify } from "../src/lib/slug";
 
 const prisma = new PrismaClient();
 
@@ -15,15 +16,6 @@ const initialCategories = [
   "Tecnologia",
   "Outros",
 ];
-
-function slugify(name: string) {
-  return name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 async function main() {
   for (const name of initialCategories) {
