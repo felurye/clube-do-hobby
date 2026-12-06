@@ -58,6 +58,18 @@
   /* Rosa da flor do logo (public/brand/logo-rosa*.png) */
   --color-flor: #e08989;
 
+  /* Escala do Bombom (rosa do manual), acento da página inicial; 400 = #E5A69E exato */
+  --color-bombom-50: #fcf4f3;
+  --color-bombom-100: #f7e5e3;
+  --color-bombom-200: #f1cfcb;
+  --color-bombom-300: #e9b5af;
+  --color-bombom-400: #e5a69e;
+  --color-bombom-500: #d37569;
+  --color-bombom-600: #bc5a4e;
+  --color-bombom-700: #91453b;
+  --color-bombom-800: #6b352e;
+  --color-bombom-900: #462420;
+
   /* Escala de acento, ancorada na cor da flor do logo (Romã) */
   --color-roma-50: #fef0ec;
   --color-roma-100: #faded6;

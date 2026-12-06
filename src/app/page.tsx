@@ -4,7 +4,7 @@ import Carousel from "@/components/Carousel";
 import EventsMarquee from "@/components/EventsMarquee";
 
 const eyebrow =
-  "text-sm font-semibold uppercase tracking-[0.08em] text-roma-700 dark:text-roma-300";
+  "text-sm font-semibold uppercase tracking-[0.08em] text-bombom-700 dark:text-bombom-300";
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
           <p className={eyebrow}>Comunidade · Indicações · Encontros</p>
           <h2 className="font-display text-[clamp(2.75rem,6vw,5rem)] leading-[1.02] font-black text-foreground [font-variation-settings:'SOFT'_100,'WONK'_1]">
             Um clube para quem leva o tempo livre{" "}
-            <span className="text-roma-700 dark:text-roma-300">a sério.</span>
+            <span className="text-bombom-700 dark:text-bombom-300">a sério.</span>
           </h2>
           <p className="max-w-[36em] text-xl text-zinc-700 dark:text-zinc-300">
             O Clube do Hobby reúne pessoas que gostam de fazer, aprender e
@@ -33,7 +33,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/register"
-              className="inline-flex min-h-16 items-center rounded-full bg-roma-400 px-8 py-4 text-lg font-semibold text-ink shadow-stamp transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              className="inline-flex min-h-16 items-center rounded-full bg-bombom-400 px-8 py-4 text-lg font-semibold text-ink shadow-stamp transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               Quero fazer parte
             </Link>
@@ -140,7 +140,7 @@ export default function Home() {
                 key="indicacoes"
                 id="destaque-indicacoes"
                 href="/indicacoes"
-                className="flex h-full min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-roma-400 p-8 text-ink transition hover:-translate-y-0.5 hover:shadow-stamp active:scale-[0.99]"
+                className="flex h-full min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-bombom-400 p-8 text-ink transition hover:-translate-y-0.5 hover:shadow-stamp active:scale-[0.99]"
               >
                 <span className="self-start rounded-full bg-ink px-3 py-1 text-sm font-semibold uppercase tracking-[0.08em] text-paper">
                   Disponível
@@ -176,7 +176,7 @@ export default function Home() {
                 key="livro"
                 id="destaque-livro"
                 title="Clube do Livro"
-                titleClassName="text-roma-700 dark:text-roma-300"
+                titleClassName="text-bombom-700 dark:text-bombom-300"
               >
                 Encontros mensais pra falar do livro da vez - sempre um
                 levinho, gostoso de ler - e o Projeto Livro Viajante pra
@@ -232,7 +232,7 @@ export default function Home() {
               [Nome da indicação]
             </h3>
             <div
-              className="flex items-center gap-1 text-roma-600"
+              className="flex items-center gap-1 text-bombom-600"
               role="img"
               aria-label="Nota 5 de 5"
             >
@@ -258,7 +258,7 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-24 sm:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.08em] text-[#6e3b33] dark:text-roma-300">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.08em] text-[#6e3b33] dark:text-bombom-300">
                 Nas redes
               </p>
               <h2 className="font-display text-[clamp(2.25rem,4vw,3.375rem)] font-extrabold leading-[1.08] text-foreground">
@@ -319,7 +319,7 @@ export default function Home() {
               href="https://www.instagram.com/clubedohobby"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-bold transition-colors hover:text-roma-700 dark:hover:text-roma-300"
+              className="inline-flex min-h-11 items-center gap-2 font-bold transition-colors hover:text-bombom-700 dark:hover:text-bombom-300"
             >
               <InstagramIcon />
               Instagram
@@ -328,7 +328,7 @@ export default function Home() {
               href="https://chat.whatsapp.com/CoAhobrGrl4JjPH6fRr3D2"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-bold transition-colors hover:text-roma-700 dark:hover:text-roma-300"
+              className="inline-flex min-h-11 items-center gap-2 font-bold transition-colors hover:text-bombom-700 dark:hover:text-bombom-300"
             >
               <WhatsAppIcon />
               Grupo do WhatsApp
@@ -339,7 +339,7 @@ export default function Home() {
                 href="https://github.com/felurye"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-ink transition-colors hover:text-roma-700 dark:text-paper dark:hover:text-roma-300"
+                className="font-bold text-ink transition-colors hover:text-bombom-700 dark:text-paper dark:hover:text-bombom-300"
               >
                 @felurye
               </a>
@@ -364,7 +364,7 @@ function FeatureCard({
 }) {
   return (
     <div id={id} className="flex h-full min-h-[280px] flex-col gap-3.5 rounded-[28px] bg-background p-8 dark:bg-zinc-800">
-      <span className="self-start rounded-full bg-suspiro px-3 py-1 text-sm font-semibold uppercase tracking-[0.08em] text-roma-800 dark:bg-roma-900 dark:text-roma-100">
+      <span className="self-start rounded-full bg-suspiro px-3 py-1 text-sm font-semibold uppercase tracking-[0.08em] text-bombom-800 dark:bg-bombom-900 dark:text-bombom-100">
         Em breve
       </span>
       <h3

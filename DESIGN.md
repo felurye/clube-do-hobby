@@ -46,6 +46,8 @@ Oliveira, Abacate, Cacau, Bombom e Suspiro formam a **paleta ilustrativa**: usad
 
 Escala funcional ancorada na cor oficial da flor (`roma-400` = `#E56B46` exato); as demais posições são tintas/sombras calculadas a partir dela para hover, foco e fundos.
 
+Na página inicial o acento é o rosa **Bombom**, com a escala `bombom-50` a `bombom-900` (`bombom-400` = `#E5A69E` exato) usada nas mesmas posições: `bombom-400` em botões e cards de destaque, `bombom-700` em texto sobre creme e `bombom-300` em texto no tema escuro.
+
 | Token        | Hex       | Uso                                             |
 | ------------ | --------- | ----------------------------------------------- |
 | `roma-50`    | `#FEF0EC` | Fundos muito sutis                              |
