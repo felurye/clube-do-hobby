@@ -2,11 +2,11 @@
 
 Design system do Clube do Hobby, derivado do logo da marca. Segue o formato DESIGN.md (referência: [getdesign.md](https://getdesign.md/)) para que pessoas e agentes de IA mantenham a mesma linguagem visual em todas as páginas.
 
-Os tokens vivem em [src/app/globals.css](src/app/globals.css). O logo recriado em código está em [src/components/Logo.tsx](src/components/Logo.tsx) e o arquivo original em [public/brand/logo.png](public/brand/logo.png). A referência oficial de cores está em [public/brand/identidade-visual/paleta-de-cor.png](public/brand/identidade-visual/paleta-de-cor.png).
+Os tokens vivem em [src/app/globals.css](src/app/globals.css). O logo recriado em código está em [src/components/Logo.tsx](src/components/Logo.tsx) e os arquivos originais em [public/brand/logo-rosa.png](public/brand/logo-rosa.png) (empilhado) e [public/brand/logo-rosa-vertival.png](public/brand/logo-rosa-vertival.png) (horizontal). A referência oficial de cores está em [public/brand/identidade-visual/paleta-de-cor.png](public/brand/identidade-visual/paleta-de-cor.png).
 
 ## Identidade
 
-O logo é um wordmark preto em serifada pesada e macia, de inspiração retrô anos 70 (terminais em gota, o "y" com cauda em bola), sobre papel creme (Algodão), com uma flor laranja (Romã) de pétalas pontudas segurando o "do". A identidade visual completa soma a esse wordmark uma paleta de sete cores nomeadas (Algodão, Oliveira, Abacate, Romã, Cacau, Bombom e Suspiro) e um conjunto de formas orgânicas recortadas à mão - azeitona, abacate, romã em formato de coração, raminho de cacau, pássaro e flor - usadas como elementos decorativos. A leitura é de **clube de bairro, afetivo e artesanal**: feito à mão, acolhedor, um pouco nostálgico, sem ser infantil.
+O logo é um wordmark preto em serifada pesada e macia, de inspiração retrô anos 70 (terminais em gota, o "y" com cauda em bola), sobre papel creme (Algodão), com uma flor rosa (`flor`, `#E08989`) de pétalas pontudas atrás das letras, segurando o "do" em branco. A identidade visual completa soma a esse wordmark uma paleta de sete cores nomeadas (Algodão, Oliveira, Abacate, Romã, Cacau, Bombom e Suspiro) e um conjunto de formas orgânicas recortadas à mão - azeitona, abacate, romã em formato de coração, raminho de cacau, pássaro e flor - usadas como elementos decorativos. A leitura é de **clube de bairro, afetivo e artesanal**: feito à mão, acolhedor, um pouco nostálgico, sem ser infantil.
 
 Em uma frase: **um caderno de hobbies impresso em papel creme, com tinta preta e um carimbo de flor laranja.**
 
@@ -163,19 +163,19 @@ O componente `Flower` (em `Logo.tsx`) desenha a flor de 8 pétalas do logo em SV
 
 - **Decoração de seção**: flores grandes, cortadas pela borda, em `text-roma-400` com `opacity-15` a `opacity-25` (aplique a opacidade no SVG inteiro, não na cor, para as pétalas não se sobreporem visualmente).
 - **Marcador de título**: flor de 24px antes do `h2` de seção.
-- **Favicon**: flor laranja (Romã) com miolo de tinta sobre creme ([src/app/icon.tsx](src/app/icon.tsx)).
+- **Favicon**: flor rosa (`flor`) com miolo de tinta sobre creme ([src/app/icon.tsx](src/app/icon.tsx)).
 - Não use mais de duas flores decorativas por tela.
 
 ## Logo
 
-`<Logo />` recria o wordmark em código (Fraunces 900 + flor com "do" em `paper`), funcionando nos dois temas.
+`<Logo />` recria o wordmark em código (Fraunces 900 + flor rosa `text-flor` atrás das letras, com "do" em `white`), funcionando nos dois temas.
 
 | Variante   | Uso                                   |
 | ---------- | ------------------------------------- |
 | `inline`   | Header e espaços horizontais          |
 | `stacked`  | Hero da home, telas de destaque       |
 
-O tamanho é controlado por `font-size` (`className="text-2xl"`), tudo escala em `em`. O PNG original fica em `public/brand/logo.png` para usos externos (redes sociais, materiais impressos), sempre sobre o fundo creme original.
+O tamanho é controlado por `font-size` (`className="text-2xl"`), tudo escala em `em`. Os PNGs originais ficam em `public/brand/logo-rosa.png` e `public/brand/logo-rosa-vertival.png` para usos externos (redes sociais, materiais impressos), sempre sobre fundo claro.
 
 Não fazer: esticar, trocar a cor da flor, colocar a flor sem o "do" no lugar do logo inteiro, ou usar o PNG sobre fundo escuro.
 

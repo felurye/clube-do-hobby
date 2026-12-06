@@ -12,13 +12,13 @@ export function Flower({ className, petals = 8 }: FlowerProps) {
         <ellipse
           key={angle}
           cx="50"
-          cy="28"
-          rx="19"
+          cy="27"
+          rx="13"
           ry="23"
           transform={`rotate(${angle} 50 50)`}
         />
       ))}
-      <circle cx="50" cy="50" r="26" />
+      <circle cx="50" cy="50" r="27" />
     </svg>
   );
 }
@@ -29,39 +29,41 @@ type LogoProps = {
 };
 
 /**
- * Wordmark do Clube do Hobby recriado em código (Fraunces + flor SVG),
- * para funcionar em qualquer fundo e nos temas claro e escuro.
+ * Wordmark do Clube do Hobby recriado em código (Fraunces + flor SVG), a partir
+ * de public/brand/logo-rosa*.png: flor rosa atrás das letras segurando o "do".
+ * Funciona em qualquer fundo e nos temas claro e escuro.
  */
 export default function Logo({ variant = "inline", className = "" }: LogoProps) {
   const display = "font-display [font-variation-settings:'SOFT'_100,'WONK'_1]";
 
-  const doMark = (size: string, text: string) => (
-    <span className={`relative inline-flex items-center justify-center ${size}`}>
-      <Flower className="absolute inset-0 h-full w-full text-roma-400" />
-      <span className={`relative font-bold leading-none text-paper ${text}`}>do</span>
+  // -z-10 dentro do `isolate` do wrapper: a flor fica atrás das letras, mas não some atrás do fundo.
+  const doMark = (position: string, text: string) => (
+    <span className={`absolute -z-10 flex items-center justify-center ${position}`} aria-hidden="true">
+      <Flower className="absolute inset-0 h-full w-full text-flor" />
+      <span className={`relative font-bold leading-none text-white ${text}`}>do</span>
     </span>
   );
 
   if (variant === "stacked") {
     return (
       <span
-        className={`inline-flex flex-col items-start leading-[0.85] text-foreground ${display} font-black ${className}`}
+        className={`relative isolate inline-flex flex-col items-start leading-[0.85] text-foreground ${display} font-black ${className}`}
       >
-        <span className="flex items-center gap-1">
-          Clube
-          {doMark("h-[0.9em] w-[0.9em] -ml-[0.05em]", "text-[0.32em]")}
-        </span>
-        <span className="pl-[0.6em]">Hobby</span>
+        <span>Clube</span>
+        <span className="pl-[0.75em]">Hobby</span>
+        {doMark("left-[2.45em] top-[-0.05em] h-[1.6em] w-[1.6em]", "text-[0.4em]")}
       </span>
     );
   }
 
   return (
     <span
-      className={`inline-flex items-center gap-1 leading-none text-foreground ${display} font-black ${className}`}
+      className={`relative isolate inline-flex items-center leading-none text-foreground ${display} font-black ${className}`}
     >
       Clube
-      {doMark("h-[1.45em] w-[1.45em]", "text-[0.55em]")}
+      <span className="relative h-[1em] w-[0.95em]">
+        {doMark("left-1/2 top-1/2 h-[1.75em] w-[1.75em] -translate-x-1/2 -translate-y-1/2", "text-[0.5em]")}
+      </span>
       Hobby
     </span>
   );

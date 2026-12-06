@@ -24,14 +24,14 @@ export default function Icon() {
             <ellipse
               key={angle}
               cx="50"
-              cy="28"
-              rx="19"
+              cy="27"
+              rx="13"
               ry="23"
-              fill="#e56b46"
+              fill="#e08989"
               transform={`rotate(${angle} 50 50)`}
             />
           ))}
-          <circle cx="50" cy="50" r="26" fill="#e56b46" />
+          <circle cx="50" cy="50" r="27" fill="#e08989" />
           <circle cx="50" cy="50" r="9" fill="#0b0a08" />
         </svg>
       </div>

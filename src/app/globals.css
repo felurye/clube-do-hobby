@@ -55,6 +55,9 @@
   --color-bombom: #e5a69e;
   --color-suspiro: #f5d3d2;
 
+  /* Rosa da flor do logo (public/brand/logo-rosa*.png) */
+  --color-flor: #e08989;
+
   /* Escala de acento, ancorada na cor da flor do logo (Romã) */
   --color-roma-50: #fef0ec;
   --color-roma-100: #faded6;
