@@ -15,7 +15,7 @@ enum Role {
 }
 
 enum ReportTargetType {
-  RECOMMENDATION @map("INDICACAO")
+  RECOMMENDATION
   COMMENT
 }
 
@@ -85,7 +85,7 @@ model Recommendation {
 
   @@index([categoryId])
   @@index([city, neighborhood])
-  @@map("indicacoes")
+  @@map("recommendations")
 }
 
 model Review {
@@ -95,7 +95,7 @@ model Review {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  recommendationId String         @map("indicacaoId")
+  recommendationId String
   recommendation   Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
 
   authorId String
@@ -110,7 +110,7 @@ model Comment {
   body      String
   createdAt DateTime @default(now())
 
-  recommendationId String         @map("indicacaoId")
+  recommendationId String
   recommendation   Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
 
   authorId String
@@ -130,7 +130,7 @@ model Report {
   createdAt  DateTime         @default(now())
   resolvedAt DateTime?
 
-  recommendationId String?         @map("indicacaoId")
+  recommendationId String?
   recommendation   Recommendation? @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
 
   commentId String?
@@ -147,7 +147,7 @@ model Report {
 }
 
 enum ServiceType {
-  REMOTE     @map("REMOTO")
-  IN_PERSON  @map("PRESENCIAL")
-  HOME_VISIT @map("DOMICILIO")
+  REMOTE
+  IN_PERSON
+  HOME_VISIT
 }
