@@ -343,6 +343,15 @@ export default function Home() {
               >
                 @felurye
               </a>
+              {" "}· Projeto open source:{" "}
+              <a
+                href="https://github.com/felurye/clube-do-hobby"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-ink underline transition-colors hover:text-bombom-700 dark:text-paper dark:hover:text-bombom-300"
+              >
+                GitHub
+              </a>
             </span>
           </div>
         </div>
