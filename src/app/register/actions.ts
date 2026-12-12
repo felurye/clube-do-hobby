@@ -6,17 +6,23 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
 import { registerSchema } from "@/lib/validation";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { signIn } from "@/auth";
+import { redirect } from "next/navigation";
 
-export type RegisterResult = { error: string } | never;
+// Devolve nome e e-mail para o formulário não apagar o que a pessoa digitou (a senha não volta).
+export type RegisterState = { error: string; name: string; email: string } | null;
 
 export async function registerAction(
-  _prevState: { error: string } | null,
+  _prevState: RegisterState,
   formData: FormData,
-): Promise<{ error: string } | null> {
+): Promise<RegisterState> {
+  const typed = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+  };
+
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (!checkRateLimit(`register:${ip}`, 5, 60_000)) {
-    return { error: "Muitas tentativas. Aguarde um minuto e tente de novo." };
+    return { error: "Muitas tentativas. Aguarde um minuto e tente de novo.", ...typed };
   }
 
   const parsed = registerSchema.safeParse({
@@ -26,14 +32,14 @@ export async function registerAction(
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Dados invalidos." };
+    return { error: parsed.error.issues[0]?.message ?? "Dados invalidos.", ...typed };
   }
 
   const { name, email, password } = parsed.data;
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return { error: "Ja existe uma conta com esse e-mail." };
+    return { error: "Ja existe uma conta com esse e-mail.", ...typed };
   }
 
   const passwordHash = await hashPassword(password);
@@ -46,11 +52,12 @@ export async function registerAction(
     // pelo findUnique antes de qualquer uma criar a conta, entao so o
     // constraint unico do banco pega a segunda tentativa.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return { error: "Ja existe uma conta com esse e-mail." };
+      return { error: "Ja existe uma conta com esse e-mail.", ...typed };
     }
-    throw error;
+    console.error("Falha ao criar conta", error);
+    return { error: "Nao foi possivel criar sua conta agora. Tente de novo em instantes.", ...typed };
   }
 
-  await signIn("credentials", { email, password, redirectTo: "/" });
-  return null;
+  // Fora do try: redirect() lanca uma excecao propria do Next que nao pode ser capturada.
+  redirect("/login?cadastro=ok");
 }

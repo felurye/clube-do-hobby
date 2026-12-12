@@ -3,11 +3,12 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { loginAction } from "./actions";
+import Notice from "@/components/Notice";
 
 const fieldInput =
   "h-[52px] rounded-2xl border-2 border-line bg-surface px-4 font-sans text-base text-foreground outline-none placeholder:text-zinc-500 focus:border-zinc-400";
 
-export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
+export default function LoginForm({ callbackUrl, registered }: { callbackUrl: string; registered: boolean }) {
   const [state, formAction, pending] = useActionState(loginAction, null);
 
   return (
@@ -85,6 +86,10 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
             </Link>
           </div>
 
+          {registered && !state?.error && (
+            <Notice tone="success">Cadastro feito com sucesso! Agora é só entrar com seu e-mail e senha.</Notice>
+          )}
+
           <form action={formAction} className="flex flex-col gap-4.5">
             <input type="hidden" name="callbackUrl" value={callbackUrl} />
 
@@ -112,7 +117,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
               />
             </label>
 
-            {state?.error && <p className="text-sm text-red-600 dark:text-red-400">{state.error}</p>}
+            {state?.error && <Notice tone="error">{state.error}</Notice>}
 
             <button
               type="submit"

@@ -11,5 +11,5 @@ export default async function LoginPage({
   const params = await searchParams;
   const callbackUrl = typeof params.callbackUrl === "string" ? params.callbackUrl : "/";
 
-  return <LoginForm callbackUrl={callbackUrl} />;
+  return <LoginForm callbackUrl={callbackUrl} registered={params.cadastro === "ok"} />;
 }

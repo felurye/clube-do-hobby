@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { registerAction } from "./actions";
+import Notice from "@/components/Notice";
 
 export default function RegisterForm() {
   const [state, formAction, pending] = useActionState(registerAction, null);
@@ -21,6 +22,7 @@ export default function RegisterForm() {
           Nome
           <input
             name="name"
+            defaultValue={state?.name}
             type="text"
             required
             maxLength={100}
@@ -32,6 +34,7 @@ export default function RegisterForm() {
           E-mail
           <input
             name="email"
+            defaultValue={state?.email}
             type="email"
             required
             className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
@@ -49,9 +52,7 @@ export default function RegisterForm() {
           />
         </label>
 
-        {state?.error && (
-          <p className="text-sm text-red-600 dark:text-red-400">{state.error}</p>
-        )}
+        {state?.error && <Notice tone="error">{state.error}</Notice>}
 
         <button
           type="submit"
