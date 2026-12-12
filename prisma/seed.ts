@@ -5,11 +5,11 @@ import { slugify } from "../src/lib/slug";
 const prisma = new PrismaClient();
 
 const initialCategories = [
-  "Saude",
-  "Alimentacao",
-  "Servicos domesticos",
-  "Beleza e estetica",
-  "Educacao",
+  "Saúde",
+  "Alimentação",
+  "Serviços domésticos",
+  "Beleza e estética",
+  "Educação",
   "Pet",
   "Automotivo",
   "Eventos e festas",
@@ -25,7 +25,7 @@ async function main() {
       create: { name, slug: slugify(name) },
     });
   }
-  console.log(`Seed concluida: ${initialCategories.length} categorias.`);
+  console.log(`Seed concluída: ${initialCategories.length} categorias.`);
 
   const adminEmail = "admin@clubedohobby.local";
   const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
@@ -39,7 +39,7 @@ async function main() {
         role: "ADMIN",
       },
     });
-    console.log(`Usuario admin de teste criado: ${adminEmail} / senha: admin1234`);
+    console.log(`Usuário admin de teste criado: ${adminEmail} / senha: admin1234`);
   }
 }
 
