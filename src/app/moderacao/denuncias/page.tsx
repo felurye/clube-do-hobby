@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   title: "Denúncias | Clube do Hobby",
 };
 
-export default async function DenunciasPage() {
+export default async function ReportsPage() {
   const reports = await prisma.report.findMany({
     where: { status: "PENDING" },
     include: {
       reporter: { select: { name: true } },
-      indicacao: { select: { id: true, title: true } },
-      comment: { select: { id: true, body: true, indicacaoId: true, author: { select: { name: true } } } },
+      recommendation: { select: { id: true, title: true } },
+      comment: { select: { id: true, body: true, recommendationId: true, author: { select: { name: true } } } },
     },
     orderBy: { createdAt: "asc" },
   });
@@ -29,23 +29,23 @@ export default async function DenunciasPage() {
         {reports.map((report) => (
           <li key={report.id} className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Denunciado por {report.reporter.name} - {report.targetType === "INDICACAO" ? "indicação" : "comentário"}
+              Denunciado por {report.reporter.name} - {report.targetType === "RECOMMENDATION" ? "indicação" : "comentário"}
             </p>
 
-            {report.indicacao && (
+            {report.recommendation && (
               <Link
-                href={`/indicacoes/${report.indicacao.id}`}
+                href={`/indicacoes/${report.recommendation.id}`}
                 target="_blank"
                 className="mt-1 block font-medium text-zinc-900 underline dark:text-zinc-50"
               >
-                {report.indicacao.title}
+                {report.recommendation.title}
               </Link>
             )}
 
             {report.comment && (
               <div className="mt-1">
                 <Link
-                  href={`/indicacoes/${report.comment.indicacaoId}`}
+                  href={`/indicacoes/${report.comment.recommendationId}`}
                   target="_blank"
                   className="text-sm font-medium text-zinc-900 underline dark:text-zinc-50"
                 >
@@ -67,7 +67,7 @@ export default async function DenunciasPage() {
                 <input type="hidden" name="resolution" value="remove" />
                 <ConfirmSubmitButton
                   confirmMessage={
-                    report.targetType === "INDICACAO"
+                    report.targetType === "RECOMMENDATION"
                       ? "Remover esta indicação? Avaliações e comentários dela também serão apagados."
                       : "Remover este comentário?"
                   }

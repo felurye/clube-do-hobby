@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { createIndicacaoAction } from "./actions";
+import { createRecommendationAction } from "./actions";
 import LocationContactFields, { emptyLocationContact } from "../location-contact-fields";
 import type { Category } from "@prisma/client";
 
@@ -12,8 +12,8 @@ const emptyForm = {
   description: "",
 };
 
-export default function IndicacaoForm({ categories }: { categories: Category[] }) {
-  const [state, formAction, pending] = useActionState(createIndicacaoAction, null);
+export default function RecommendationForm({ categories }: { categories: Category[] }) {
+  const [state, formAction, pending] = useActionState(createRecommendationAction, null);
   const [fields, setFields] = useState(emptyForm);
 
   function setField<K extends keyof typeof emptyForm>(key: K, value: string) {
@@ -71,7 +71,7 @@ export default function IndicacaoForm({ categories }: { categories: Category[] }
           required
           rows={4}
           maxLength={2000}
-          placeholder="O que essa pessoa/empresa/lugar faz, e por que voce indica"
+          placeholder="O que essa pessoa/empresa/lugar faz, e por que você indica"
           value={fields.description}
           onChange={(e) => setField("description", e.target.value)}
           className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"

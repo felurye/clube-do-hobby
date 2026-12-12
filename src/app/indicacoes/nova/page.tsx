@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
-import IndicacaoForm from "./indicacao-form";
+import RecommendationForm from "./recommendation-form";
 
 export const metadata: Metadata = {
   title: "Nova indicação | Clube do Hobby",
 };
 
-export default async function NovaIndicacaoPage() {
+export default async function NewRecommendationPage() {
   const categories = await prisma.category.findMany({ orderBy: { name: "asc" } });
 
   return (
@@ -18,7 +18,7 @@ export default async function NovaIndicacaoPage() {
         Conte pra comunidade sobre um profissional, empresa ou lugar de confiança.
       </p>
 
-      <IndicacaoForm categories={categories} />
+      <RecommendationForm categories={categories} />
     </div>
   );
 }

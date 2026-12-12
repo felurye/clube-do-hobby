@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
-import { buildIndicacaoWhere, indicacaoCardSelect } from "@/lib/indicacoes";
-import IndicacoesExplorer from "./indicacoes-explorer";
+import { buildRecommendationWhere, recommendationCardSelect } from "@/lib/recommendations";
+import RecommendationsExplorer from "./recommendations-explorer";
 
 export const metadata: Metadata = {
   title: "Indicações | Clube do Hobby",
 };
 
-export default async function IndicacoesPage({
+export default async function RecommendationsPage({
   searchParams,
 }: PageProps<"/indicacoes">) {
   const [params, session] = await Promise.all([searchParams, auth()]);
@@ -17,10 +17,10 @@ export default async function IndicacoesPage({
   const city = typeof params.cidade === "string" ? params.cidade.trim() : "";
   const query = typeof params.busca === "string" ? params.busca.trim() : "";
 
-  const [indicacoes, categories] = await Promise.all([
-    prisma.indicacao.findMany({
-      where: buildIndicacaoWhere({ categoryId, city: city || undefined, query: query || undefined }),
-      select: indicacaoCardSelect,
+  const [recommendations, categories] = await Promise.all([
+    prisma.recommendation.findMany({
+      where: buildRecommendationWhere({ categoryId, city: city || undefined, query: query || undefined }),
+      select: recommendationCardSelect,
       orderBy: { createdAt: "desc" },
     }),
     prisma.category.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
@@ -61,8 +61,8 @@ export default async function IndicacoesPage({
         </Link>
       </div>
 
-      <IndicacoesExplorer
-        initialIndicacoes={indicacoes}
+      <RecommendationsExplorer
+        initialRecommendations={recommendations}
         categories={categories}
         categoryIds={categoryIds}
         initialQuery={query}

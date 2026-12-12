@@ -32,14 +32,14 @@ export async function registerAction(
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Dados invalidos.", ...typed };
+    return { error: parsed.error.issues[0]?.message ?? "Dados inválidos.", ...typed };
   }
 
   const { name, email, password } = parsed.data;
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return { error: "Ja existe uma conta com esse e-mail.", ...typed };
+    return { error: "Já existe uma conta com esse e-mail.", ...typed };
   }
 
   const passwordHash = await hashPassword(password);
@@ -52,10 +52,10 @@ export async function registerAction(
     // pelo findUnique antes de qualquer uma criar a conta, entao so o
     // constraint unico do banco pega a segunda tentativa.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return { error: "Ja existe uma conta com esse e-mail.", ...typed };
+      return { error: "Já existe uma conta com esse e-mail.", ...typed };
     }
     console.error("Falha ao criar conta", error);
-    return { error: "Nao foi possivel criar sua conta agora. Tente de novo em instantes.", ...typed };
+    return { error: "Não foi possível criar sua conta agora. Tente de novo em instantes.", ...typed };
   }
 
   // Fora do try: redirect() lanca uma excecao propria do Next que nao pode ser capturada.

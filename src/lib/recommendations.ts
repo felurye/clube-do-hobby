@@ -1,12 +1,12 @@
 import type { Prisma, ServiceType } from "@prisma/client";
 
 export const SERVICE_TYPE_LABELS: Record<ServiceType, string> = {
-  PRESENCIAL: "Presencial",
-  REMOTO: "Remoto",
-  DOMICILIO: "A domicílio",
+  IN_PERSON: "Presencial",
+  REMOTE: "Remoto",
+  HOME_VISIT: "A domicílio",
 };
 
-export function buildIndicacaoWhere({
+export function buildRecommendationWhere({
   categoryId,
   city,
   query,
@@ -14,8 +14,8 @@ export function buildIndicacaoWhere({
   categoryId?: string;
   city?: string;
   query?: string;
-}): Prisma.IndicacaoWhereInput {
-  const where: Prisma.IndicacaoWhereInput = {};
+}): Prisma.RecommendationWhereInput {
+  const where: Prisma.RecommendationWhereInput = {};
   if (categoryId) where.categoryId = categoryId;
   if (city) where.city = { contains: city, mode: "insensitive" };
   if (query) {
@@ -28,7 +28,7 @@ export function buildIndicacaoWhere({
   return where;
 }
 
-export const indicacaoCardSelect = {
+export const recommendationCardSelect = {
   id: true,
   title: true,
   categoryId: true,
@@ -36,6 +36,6 @@ export const indicacaoCardSelect = {
   neighborhood: true,
   city: true,
   reviews: { select: { stars: true, recommend: true } },
-} satisfies Prisma.IndicacaoSelect;
+} satisfies Prisma.RecommendationSelect;
 
-export type IndicacaoCardData = Prisma.IndicacaoGetPayload<{ select: typeof indicacaoCardSelect }>;
+export type RecommendationCardData = Prisma.RecommendationGetPayload<{ select: typeof recommendationCardSelect }>;

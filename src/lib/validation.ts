@@ -4,8 +4,8 @@ import { isValidPhone, phoneDigits } from "./phone";
 
 export const registerSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome."),
-  email: z.string().trim().toLowerCase().email("E-mail invalido."),
-  password: z.string().min(8, "A senha precisa ter no minimo 8 caracteres."),
+  email: z.string().trim().toLowerCase().email("E-mail inválido."),
+  password: z.string().min(8, "A senha precisa ter no mínimo 8 caracteres."),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
@@ -17,10 +17,10 @@ const optionalText = z
   .optional()
   .transform((value) => (value ? value : undefined));
 
-export const indicacaoSchema = z.object({
+export const recommendationSchema = z.object({
   title: z.string().trim().min(2, "Informe um nome.").max(120),
   categoryId: z.string().min(1, "Escolha uma categoria."),
-  description: z.string().trim().min(10, "Descreva em poucas palavras o que e essa indicacao.").max(2000),
+  description: z.string().trim().min(10, "Descreva em poucas palavras o que é essa indicação.").max(2000),
   address: optionalText,
   neighborhood: optionalText,
   city: optionalText,
@@ -36,10 +36,10 @@ export const indicacaoSchema = z.object({
       (value) => !value || isValidInstagram(value),
       "Instagram inválido: use só letras, números, ponto e sublinhado (até 30), sem o @.",
     ),
-  serviceTypes: z.array(z.enum(["REMOTO", "PRESENCIAL", "DOMICILIO"])),
+  serviceTypes: z.array(z.enum(["REMOTE", "IN_PERSON", "HOME_VISIT"])),
 }).transform((data) => ({ ...data, phoneWhatsapp: data.phoneWhatsapp && Boolean(data.phone) }));
 
-export type IndicacaoInput = z.infer<typeof indicacaoSchema>;
+export type RecommendationInput = z.infer<typeof recommendationSchema>;
 
 export const categorySchema = z.object({
   name: z.string().trim().min(2, "Informe um nome para a categoria.").max(60),

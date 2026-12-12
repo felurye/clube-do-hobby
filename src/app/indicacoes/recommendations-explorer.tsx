@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { getCategoryBandClass } from "@/lib/categoryColor";
-import type { IndicacaoCardData } from "@/lib/indicacoes";
+import type { RecommendationCardData } from "@/lib/recommendations";
 
 type Category = { id: string; name: string };
 
@@ -18,15 +18,15 @@ const fieldClass =
  * sem recarregar a pagina. A URL e atualizada via history.replaceState (sem navegar)
  * pra busca continuar compartilhavel/com botao voltar.
  */
-export default function IndicacoesExplorer({
-  initialIndicacoes,
+export default function RecommendationsExplorer({
+  initialRecommendations,
   categories,
   categoryIds,
   initialQuery,
   initialCity,
   initialCategoryId,
 }: {
-  initialIndicacoes: IndicacaoCardData[];
+  initialRecommendations: RecommendationCardData[];
   categories: Category[];
   categoryIds: string[];
   initialQuery: string;
@@ -36,7 +36,7 @@ export default function IndicacoesExplorer({
   const [query, setQuery] = useState(initialQuery);
   const [city, setCity] = useState(initialCity);
   const [categoryId, setCategoryId] = useState(initialCategoryId);
-  const [indicacoes, setIndicacoes] = useState(initialIndicacoes);
+  const [recommendations, setRecommendations] = useState(initialRecommendations);
   const [isPending, startTransition] = useTransition();
   const skipNextFetch = useRef(true);
 
@@ -57,10 +57,10 @@ export default function IndicacoesExplorer({
 
       window.history.replaceState(null, "", search ? `/indicacoes?${search}` : "/indicacoes");
 
-      fetch(`/api/indicacoes${search ? `?${search}` : ""}`, { signal: controller.signal })
+      fetch(`/api/recommendations${search ? `?${search}` : ""}`, { signal: controller.signal })
         .then((response) => response.json())
-        .then((data: { indicacoes: IndicacaoCardData[] }) => {
-          startTransition(() => setIndicacoes(data.indicacoes ?? []));
+        .then((data: { recommendations: RecommendationCardData[] }) => {
+          startTransition(() => setRecommendations(data.recommendations ?? []));
         })
         .catch((error: unknown) => {
           if (error instanceof Error && error.name === "AbortError") return;
@@ -178,34 +178,34 @@ export default function IndicacoesExplorer({
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
         {isPending
           ? "Buscando..."
-          : indicacoes.length === 1
+          : recommendations.length === 1
             ? "1 indicação"
-            : `${indicacoes.length} indicações`}
+            : `${recommendations.length} indicações`}
       </p>
 
       <div
         className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5"
         aria-busy={isPending}
       >
-        {indicacoes.map((indicacao) => {
-          const reviewCount = indicacao.reviews.length;
+        {recommendations.map((recommendation) => {
+          const reviewCount = recommendation.reviews.length;
           const avgStars = reviewCount
-            ? indicacao.reviews.reduce((sum, r) => sum + r.stars, 0) / reviewCount
+            ? recommendation.reviews.reduce((sum, r) => sum + r.stars, 0) / reviewCount
             : null;
-          const recommendCount = indicacao.reviews.filter((r) => r.recommend).length;
+          const recommendCount = recommendation.reviews.filter((r) => r.recommend).length;
           const recommended = reviewCount > 0 && recommendCount * 2 >= reviewCount;
 
           return (
             <Link
-              key={indicacao.id}
-              href={`/indicacoes/${indicacao.id}`}
+              key={recommendation.id}
+              href={`/indicacoes/${recommendation.id}`}
               className="flex flex-col overflow-hidden rounded-[22px] bg-surface transition hover:-translate-y-0.5 hover:shadow-stamp active:scale-[0.99] dark:hover:shadow-none dark:hover:ring-2 dark:hover:ring-roma-400"
             >
-              <div className={`h-2.5 ${getCategoryBandClass(categoryIds, indicacao.categoryId)}`} />
+              <div className={`h-2.5 ${getCategoryBandClass(categoryIds, recommendation.categoryId)}`} />
               <div className="flex flex-1 flex-col gap-2.5 p-5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full bg-background px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-zinc-700 dark:text-zinc-300">
-                    {indicacao.category.name}
+                    {recommendation.category.name}
                   </span>
                   {recommended && (
                     <span className="shrink-0 rounded-full bg-oliveira px-2.5 py-1 text-xs font-bold text-paper">
@@ -214,7 +214,7 @@ export default function IndicacoesExplorer({
                   )}
                 </div>
                 <h2 className="font-display text-xl font-extrabold leading-[1.15] text-foreground">
-                  {indicacao.title}
+                  {recommendation.title}
                 </h2>
                 <div className="flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300">
                   {avgStars !== null ? (
@@ -227,9 +227,9 @@ export default function IndicacoesExplorer({
                     <span className="text-zinc-500 dark:text-zinc-400">Ainda sem avaliações</span>
                   )}
                 </div>
-                {(indicacao.neighborhood || indicacao.city) && (
+                {(recommendation.neighborhood || recommendation.city) && (
                   <p className="mt-auto text-sm text-zinc-600 dark:text-zinc-400">
-                    {[indicacao.neighborhood, indicacao.city].filter(Boolean).join(", ")}
+                    {[recommendation.neighborhood, recommendation.city].filter(Boolean).join(", ")}
                   </p>
                 )}
               </div>
@@ -238,7 +238,7 @@ export default function IndicacoesExplorer({
         })}
       </div>
 
-      {indicacoes.length === 0 && (
+      {recommendations.length === 0 && (
         <div className="rounded-[22px] bg-background p-10 text-center text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
           Nenhuma indicação encontrada com esses filtros.
         </div>

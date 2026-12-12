@@ -6,16 +6,16 @@ export const metadata: Metadata = {
   title: "Categorias | Clube do Hobby",
 };
 
-export default async function CategoriasPage() {
+export default async function CategoriesPage() {
   const categories = await prisma.category.findMany({ orderBy: { name: "asc" } });
 
   return (
     <div className="mx-auto w-full max-w-2xl flex-1 px-6 py-10">
       <h1 className="text-3xl text-zinc-900 dark:text-zinc-50">
-        Categorias de indicacoes
+        Categorias de indicações
       </h1>
       <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-        Categorias existentes nao podem ser removidas (para nao quebrar indicacoes ja cadastradas), mas voce pode adicionar novas.
+        Categorias existentes não podem ser removidas (para não quebrar indicações já cadastradas), mas você pode adicionar novas.
       </p>
 
       <CategoryForm />

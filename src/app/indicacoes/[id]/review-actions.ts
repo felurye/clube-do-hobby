@@ -13,12 +13,12 @@ export async function submitReviewAction(
 ): Promise<ReviewState> {
   const session = await auth();
   if (!session?.user) {
-    return { error: "Voce precisa estar logado." };
+    return { error: "Você precisa estar logado." };
   }
 
-  const indicacaoId = String(formData.get("indicacaoId") ?? "");
-  const indicacao = await prisma.indicacao.findUnique({ where: { id: indicacaoId } });
-  if (!indicacao) return { error: "Indicação não encontrada." };
+  const recommendationId = String(formData.get("recommendationId") ?? "");
+  const recommendation = await prisma.recommendation.findUnique({ where: { id: recommendationId } });
+  if (!recommendation) return { error: "Indicação não encontrada." };
 
   const parsed = reviewSchema.safeParse({
     stars: formData.get("stars"),
@@ -30,12 +30,12 @@ export async function submitReviewAction(
   }
 
   await prisma.review.upsert({
-    where: { indicacaoId_authorId: { indicacaoId, authorId: session.user.id } },
-    create: { indicacaoId, authorId: session.user.id, ...parsed.data },
+    where: { recommendationId_authorId: { recommendationId, authorId: session.user.id } },
+    create: { recommendationId, authorId: session.user.id, ...parsed.data },
     update: parsed.data,
   });
 
-  revalidatePath(`/indicacoes/${indicacaoId}`);
+  revalidatePath(`/indicacoes/${recommendationId}`);
   revalidatePath("/indicacoes");
   return { ok: true };
 }
@@ -48,15 +48,15 @@ export async function createCommentAction(
 ): Promise<CommentState> {
   const session = await auth();
   if (!session?.user) {
-    return { error: "Voce precisa estar logado." };
+    return { error: "Você precisa estar logado." };
   }
 
-  const indicacaoId = String(formData.get("indicacaoId") ?? "");
-  const indicacao = await prisma.indicacao.findUnique({
-    where: { id: indicacaoId },
+  const recommendationId = String(formData.get("recommendationId") ?? "");
+  const recommendation = await prisma.recommendation.findUnique({
+    where: { id: recommendationId },
     select: { id: true },
   });
-  if (!indicacao) return { error: "Indicação não encontrada." };
+  if (!recommendation) return { error: "Indicação não encontrada." };
 
   const parsed = commentSchema.safeParse({ body: formData.get("body") });
   if (!parsed.success) {
@@ -64,9 +64,9 @@ export async function createCommentAction(
   }
 
   await prisma.comment.create({
-    data: { indicacaoId, authorId: session.user.id, body: parsed.data.body },
+    data: { recommendationId, authorId: session.user.id, body: parsed.data.body },
   });
 
-  revalidatePath(`/indicacoes/${indicacaoId}`);
+  revalidatePath(`/indicacoes/${recommendationId}`);
   return null;
 }

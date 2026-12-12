@@ -7,7 +7,7 @@ export default function ReportButton({
   targetType,
   targetId,
 }: {
-  targetType: "INDICACAO" | "COMMENT";
+  targetType: "RECOMMENDATION" | "COMMENT";
   targetId: string;
 }) {
   const [open, setOpen] = useState(false);

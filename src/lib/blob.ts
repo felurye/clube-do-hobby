@@ -45,7 +45,7 @@ export async function uploadImage(file: File, folder: string) {
   const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   const detected = detectImageType(header);
   if (!detected) {
-    throw new ImageUploadError("Formato de imagem nao suportado. Use JPEG, PNG, WEBP ou GIF.");
+    throw new ImageUploadError("Formato de imagem não suportado. Use JPEG, PNG, WEBP ou GIF.");
   }
 
   const pathname = `${folder}/${crypto.randomUUID()}.${detected.extension}`;

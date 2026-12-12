@@ -63,7 +63,7 @@ export default function RegisterForm() {
         </button>
 
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Ja tem conta?{" "}
+          Já tem conta?{" "}
           <Link href="/login" className="font-medium underline transition-colors hover:text-foreground dark:hover:text-paper">
             Entrar
           </Link>

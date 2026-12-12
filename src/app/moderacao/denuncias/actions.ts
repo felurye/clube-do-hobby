@@ -14,22 +14,22 @@ export async function createReportAction(
 ): Promise<ReportState> {
   const session = await auth();
   if (!session?.user) {
-    return { error: "Voce precisa estar logado." };
+    return { error: "Você precisa estar logado." };
   }
 
-  const targetType = formData.get("targetType") === "COMMENT" ? "COMMENT" : "INDICACAO";
+  const targetType = formData.get("targetType") === "COMMENT" ? "COMMENT" : "RECOMMENDATION";
   const targetId = String(formData.get("targetId") ?? "");
 
   const targetExists = targetId
-    ? targetType === "INDICACAO"
-      ? await prisma.indicacao.findUnique({ where: { id: targetId }, select: { id: true } })
+    ? targetType === "RECOMMENDATION"
+      ? await prisma.recommendation.findUnique({ where: { id: targetId }, select: { id: true } })
       : await prisma.comment.findUnique({ where: { id: targetId }, select: { id: true } })
     : null;
   if (!targetExists) {
     return { error: "O conteúdo denunciado não existe mais." };
   }
 
-  const indicacaoId = targetType === "INDICACAO" ? targetId : undefined;
+  const recommendationId = targetType === "RECOMMENDATION" ? targetId : undefined;
   const commentId = targetType === "COMMENT" ? targetId : undefined;
 
   const parsed = reportSchema.safeParse({ reason: formData.get("reason") });
@@ -40,14 +40,14 @@ export async function createReportAction(
   await prisma.report.create({
     data: {
       targetType,
-      indicacaoId,
+      recommendationId,
       commentId,
       reason: parsed.data.reason,
       reporterId: session.user.id,
     },
   });
 
-  if (indicacaoId) revalidatePath(`/indicacoes/${indicacaoId}`);
+  if (recommendationId) revalidatePath(`/indicacoes/${recommendationId}`);
   revalidatePath("/moderacao/denuncias");
   return { success: true };
 }
@@ -65,8 +65,8 @@ export async function resolveReportAction(formData: FormData) {
   if (!report) return;
 
   if (resolution === "remove") {
-    if (report.indicacaoId) {
-      await prisma.indicacao.delete({ where: { id: report.indicacaoId } });
+    if (report.recommendationId) {
+      await prisma.recommendation.delete({ where: { id: report.recommendationId } });
     } else if (report.commentId) {
       await prisma.comment.delete({ where: { id: report.commentId } });
     }

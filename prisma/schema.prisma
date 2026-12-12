@@ -15,7 +15,7 @@ enum Role {
 }
 
 enum ReportTargetType {
-  INDICACAO
+  RECOMMENDATION @map("INDICACAO")
   COMMENT
 }
 
@@ -33,11 +33,11 @@ model User {
   role         Role     @default(MEMBER)
   createdAt    DateTime @default(now())
 
-  indicacoes        Indicacao[]
+  recommendations   Recommendation[]
   reviews           Review[]
   comments          Comment[]
-  reportsFiled      Report[]    @relation("ReportsFiled")
-  reportsResolved   Report[]    @relation("ReportsResolved")
+  reportsFiled      Report[]         @relation("ReportsFiled")
+  reportsResolved   Report[]         @relation("ReportsResolved")
   categoriesCreated Category[]
 
   @@map("users")
@@ -52,12 +52,12 @@ model Category {
   createdById String?
   createdBy   User?   @relation(fields: [createdById], references: [id], onDelete: SetNull)
 
-  indicacoes Indicacao[]
+  recommendations Recommendation[]
 
   @@map("categories")
 }
 
-model Indicacao {
+model Recommendation {
   id            String        @id @default(cuid())
   title         String
   description   String
@@ -95,13 +95,13 @@ model Review {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  indicacaoId String
-  indicacao   Indicacao @relation(fields: [indicacaoId], references: [id], onDelete: Cascade)
+  recommendationId String         @map("indicacaoId")
+  recommendation   Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
 
   authorId String
   author   User   @relation(fields: [authorId], references: [id])
 
-  @@unique([indicacaoId, authorId])
+  @@unique([recommendationId, authorId])
   @@map("reviews")
 }
 
@@ -110,15 +110,15 @@ model Comment {
   body      String
   createdAt DateTime @default(now())
 
-  indicacaoId String
-  indicacao   Indicacao @relation(fields: [indicacaoId], references: [id], onDelete: Cascade)
+  recommendationId String         @map("indicacaoId")
+  recommendation   Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
 
   authorId String
   author   User   @relation(fields: [authorId], references: [id])
 
   reports Report[]
 
-  @@index([indicacaoId])
+  @@index([recommendationId])
   @@map("comments")
 }
 
@@ -130,8 +130,8 @@ model Report {
   createdAt  DateTime         @default(now())
   resolvedAt DateTime?
 
-  indicacaoId String?
-  indicacao   Indicacao? @relation(fields: [indicacaoId], references: [id], onDelete: Cascade)
+  recommendationId String?         @map("indicacaoId")
+  recommendation   Recommendation? @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
 
   commentId String?
   comment   Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
@@ -147,7 +147,7 @@ model Report {
 }
 
 enum ServiceType {
-  REMOTO
-  PRESENCIAL
-  DOMICILIO
+  REMOTE     @map("REMOTO")
+  IN_PERSON  @map("PRESENCIAL")
+  HOME_VISIT @map("DOMICILIO")
 }

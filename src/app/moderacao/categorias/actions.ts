@@ -19,13 +19,13 @@ export async function addCategoryAction(
 
   const parsed = categorySchema.safeParse({ name: formData.get("name") });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Dados invalidos." };
+    return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   }
 
   const slug = slugify(parsed.data.name);
   const existing = await prisma.category.findUnique({ where: { slug } });
   if (existing) {
-    return { error: "Essa categoria ja existe." };
+    return { error: "Essa categoria já existe." };
   }
 
   try {
@@ -37,7 +37,7 @@ export async function addCategoryAction(
     // passam pelo findUnique antes de qualquer um criar, entao so o
     // constraint unico do slug pega a segunda tentativa.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return { error: "Essa categoria ja existe." };
+      return { error: "Essa categoria já existe." };
     }
     throw error;
   }

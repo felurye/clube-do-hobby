@@ -5,7 +5,7 @@ import type { ServiceType } from "@prisma/client";
 import { CITIES, NEIGHBORHOODS_BY_CITY, OTHER_OPTION } from "@/lib/locations";
 import { formatPhone, phoneDigits } from "@/lib/phone";
 import { sanitizeInstagramInput } from "@/lib/instagram";
-import { SERVICE_TYPE_LABELS } from "@/lib/indicacoes";
+import { SERVICE_TYPE_LABELS } from "@/lib/recommendations";
 
 export type LocationContactValues = {
   address: string;

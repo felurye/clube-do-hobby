@@ -2,22 +2,22 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { updateIndicacaoAction } from "./actions";
+import { updateRecommendationAction } from "./actions";
 import LocationContactFields from "../../location-contact-fields";
-import type { Category, Indicacao } from "@prisma/client";
+import type { Category, Recommendation } from "@prisma/client";
 
-export default function EditIndicacaoForm({
-  indicacao,
+export default function EditRecommendationForm({
+  recommendation,
   categories,
 }: {
-  indicacao: Indicacao;
+  recommendation: Recommendation;
   categories: Category[];
 }) {
-  const [state, formAction, pending] = useActionState(updateIndicacaoAction, null);
+  const [state, formAction, pending] = useActionState(updateRecommendationAction, null);
   const [fields, setFields] = useState({
-    title: indicacao.title,
-    categoryId: indicacao.categoryId,
-    description: indicacao.description,
+    title: recommendation.title,
+    categoryId: recommendation.categoryId,
+    description: recommendation.description,
   });
 
   function setField<K extends keyof typeof fields>(key: K, value: string) {
@@ -31,7 +31,7 @@ export default function EditIndicacaoForm({
     >
       <p className="text-xs text-zinc-500 dark:text-zinc-400">Campos com * são obrigatórios.</p>
 
-      <input type="hidden" name="id" defaultValue={indicacao.id} />
+      <input type="hidden" name="id" defaultValue={recommendation.id} />
 
       <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
         <span>
@@ -84,13 +84,13 @@ export default function EditIndicacaoForm({
 
       <LocationContactFields
         initial={{
-          address: indicacao.address ?? "",
-          city: indicacao.city ?? "",
-          neighborhood: indicacao.neighborhood ?? "",
-          phone: indicacao.phone ?? "",
-          phoneWhatsapp: indicacao.phoneWhatsapp,
-          instagram: indicacao.instagram ?? "",
-          serviceTypes: indicacao.serviceTypes,
+          address: recommendation.address ?? "",
+          city: recommendation.city ?? "",
+          neighborhood: recommendation.neighborhood ?? "",
+          phone: recommendation.phone ?? "",
+          phoneWhatsapp: recommendation.phoneWhatsapp,
+          instagram: recommendation.instagram ?? "",
+          serviceTypes: recommendation.serviceTypes,
         }}
       />
 

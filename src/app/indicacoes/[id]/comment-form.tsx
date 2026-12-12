@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createCommentAction } from "./review-actions";
 
-export default function CommentForm({ indicacaoId }: { indicacaoId: string }) {
+export default function CommentForm({ recommendationId }: { recommendationId: string }) {
   const [state, formAction, pending] = useActionState(createCommentAction, null);
   const [body, setBody] = useState("");
   const wasPending = useRef(false);
@@ -17,7 +17,7 @@ export default function CommentForm({ indicacaoId }: { indicacaoId: string }) {
 
   return (
     <form action={formAction} className="flex flex-col gap-2">
-      <input type="hidden" name="indicacaoId" value={indicacaoId} readOnly />
+      <input type="hidden" name="recommendationId" value={recommendationId} readOnly />
       <textarea
         name="body"
         required

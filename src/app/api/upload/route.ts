@@ -5,7 +5,7 @@ import { ImageUploadError, uploadImage } from "@/lib/blob";
 export async function POST(request: Request) {
   const session = await auth();
   if (!session?.user) {
-    return NextResponse.json({ error: "Faca login para enviar imagens." }, { status: 401 });
+    return NextResponse.json({ error: "Faça login para enviar imagens." }, { status: 401 });
   }
 
   const formData = await request.formData();

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const findFirst = vi.fn();
 vi.mock("@/lib/prisma", () => ({
-  prisma: { indicacao: { findFirst } },
+  prisma: { recommendation: { findFirst } },
 }));
 
 const { findPossibleDuplicate } = await import("./duplicates");

@@ -12,7 +12,7 @@ export async function findPossibleDuplicate(
     input.instagram ? { instagram: input.instagram } : undefined,
   ].filter((clause): clause is NonNullable<typeof clause> => Boolean(clause));
 
-  const match = await prisma.indicacao.findFirst({
+  const match = await prisma.recommendation.findFirst({
     where: {
       OR: orClauses,
       ...(excludeId ? { id: { not: excludeId } } : {}),

@@ -19,10 +19,10 @@ function Stars({ value, size = "text-xl" }: { value: number; size?: string }) {
 }
 
 export default function ReviewForm({
-  indicacaoId,
+  recommendationId,
   existingReview,
 }: {
-  indicacaoId: string;
+  recommendationId: string;
   existingReview: Review | null;
 }) {
   const [editing, setEditing] = useState(existingReview === null);
@@ -74,7 +74,7 @@ export default function ReviewForm({
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
-      <input type="hidden" name="indicacaoId" value={indicacaoId} />
+      <input type="hidden" name="recommendationId" value={recommendationId} />
       <input type="hidden" name="stars" value={stars} readOnly />
       <input type="hidden" name="recommend" value={recommend === null ? "" : String(recommend)} readOnly />
 

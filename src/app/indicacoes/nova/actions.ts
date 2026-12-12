@@ -4,24 +4,24 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { indicacaoSchema } from "@/lib/validation";
+import { recommendationSchema } from "@/lib/validation";
 import { findPossibleDuplicate } from "@/lib/duplicates";
 
-export type CreateIndicacaoState =
+export type CreateRecommendationState =
   | { status: "error"; message: string }
   | { status: "duplicate"; duplicateId: string; duplicateTitle: string }
   | null;
 
-export async function createIndicacaoAction(
-  _prevState: CreateIndicacaoState,
+export async function createRecommendationAction(
+  _prevState: CreateRecommendationState,
   formData: FormData,
-): Promise<CreateIndicacaoState> {
+): Promise<CreateRecommendationState> {
   const session = await auth();
   if (!session?.user) {
-    return { status: "error", message: "Voce precisa estar logado." };
+    return { status: "error", message: "Você precisa estar logado." };
   }
 
-  const parsed = indicacaoSchema.safeParse({
+  const parsed = recommendationSchema.safeParse({
     title: formData.get("title"),
     categoryId: formData.get("categoryId"),
     description: formData.get("description"),
@@ -35,7 +35,7 @@ export async function createIndicacaoAction(
   });
 
   if (!parsed.success) {
-    return { status: "error", message: parsed.error.issues[0]?.message ?? "Dados invalidos." };
+    return { status: "error", message: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   }
 
   const confirmedDuplicate = formData.get("confirmedDuplicate") === "true";
@@ -47,7 +47,7 @@ export async function createIndicacaoAction(
     }
   }
 
-  const created = await prisma.indicacao.create({
+  const created = await prisma.recommendation.create({
     data: { ...parsed.data, authorId: session.user.id },
   });
 

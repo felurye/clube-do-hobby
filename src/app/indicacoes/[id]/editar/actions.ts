@@ -4,34 +4,34 @@ import { redirect, notFound } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { indicacaoSchema } from "@/lib/validation";
+import { recommendationSchema } from "@/lib/validation";
 import { isModeratorOrAbove } from "@/lib/roles";
 import { findPossibleDuplicate } from "@/lib/duplicates";
 
-export type UpdateIndicacaoState =
+export type UpdateRecommendationState =
   | { status: "error"; message: string }
   | { status: "duplicate"; duplicateId: string; duplicateTitle: string }
   | null;
 
-export async function updateIndicacaoAction(
-  _prevState: UpdateIndicacaoState,
+export async function updateRecommendationAction(
+  _prevState: UpdateRecommendationState,
   formData: FormData,
-): Promise<UpdateIndicacaoState> {
+): Promise<UpdateRecommendationState> {
   const session = await auth();
   if (!session?.user) {
-    return { status: "error", message: "Voce precisa estar logado." };
+    return { status: "error", message: "Você precisa estar logado." };
   }
 
   const id = String(formData.get("id") ?? "");
-  const existing = await prisma.indicacao.findUnique({ where: { id } });
+  const existing = await prisma.recommendation.findUnique({ where: { id } });
   if (!existing) notFound();
 
   const canEdit = session.user.id === existing.authorId || isModeratorOrAbove(session.user.role);
   if (!canEdit) {
-    return { status: "error", message: "Voce nao tem permissao para editar essa indicacao." };
+    return { status: "error", message: "Você não tem permissão para editar essa indicação." };
   }
 
-  const parsed = indicacaoSchema.safeParse({
+  const parsed = recommendationSchema.safeParse({
     title: formData.get("title"),
     categoryId: formData.get("categoryId"),
     description: formData.get("description"),
@@ -45,7 +45,7 @@ export async function updateIndicacaoAction(
   });
 
   if (!parsed.success) {
-    return { status: "error", message: parsed.error.issues[0]?.message ?? "Dados invalidos." };
+    return { status: "error", message: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   }
 
   const confirmedDuplicate = formData.get("confirmedDuplicate") === "true";
@@ -57,7 +57,7 @@ export async function updateIndicacaoAction(
     }
   }
 
-  await prisma.indicacao.update({ where: { id }, data: parsed.data });
+  await prisma.recommendation.update({ where: { id }, data: parsed.data });
 
   revalidatePath("/indicacoes");
   revalidatePath(`/indicacoes/${id}`);
