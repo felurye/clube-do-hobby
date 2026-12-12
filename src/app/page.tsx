@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo, { Flower } from "@/components/Logo";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Carousel from "@/components/Carousel";
 import EventsMarquee from "@/components/EventsMarquee";
 
@@ -442,23 +443,6 @@ function InstagramIcon() {
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-    </svg>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z" />
     </svg>
   );
 }

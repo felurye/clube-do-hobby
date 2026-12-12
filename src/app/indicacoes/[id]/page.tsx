@@ -8,6 +8,10 @@ import { getCategoryBandClass } from "@/lib/categoryColor";
 import ReviewForm from "./review-form";
 import CommentForm from "./comment-form";
 import ReportButton from "@/components/ReportButton";
+import { instagramUrl, normalizeInstagram } from "@/lib/instagram";
+import { formatPhone, whatsappUrl } from "@/lib/phone";
+import { SERVICE_TYPE_LABELS } from "@/lib/indicacoes";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export async function generateMetadata({
   params,
@@ -51,10 +55,24 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
     session?.user?.id === indicacao.authorId || isModeratorOrAbove(session?.user?.role);
   const myReview = indicacao.reviews.find((r) => r.authorId === session?.user?.id) ?? null;
 
-  const infoRows = [
-    indicacao.phone && { label: "Telefone", value: indicacao.phone },
-    indicacao.instagram && { label: "Instagram", value: indicacao.instagram },
-  ].filter((row): row is { label: string; value: string } => Boolean(row));
+  type InfoRow = { label: string; value: string; href?: string; icon?: React.ReactNode };
+  const infoRows = ([
+    indicacao.serviceTypes.length > 0 && {
+      label: "Atendimento",
+      value: indicacao.serviceTypes.map((type) => SERVICE_TYPE_LABELS[type]).join(", "),
+    },
+    indicacao.phone && {
+      label: indicacao.phoneWhatsapp ? "WhatsApp" : "Telefone",
+      value: formatPhone(indicacao.phone) || indicacao.phone,
+      href: indicacao.phoneWhatsapp ? whatsappUrl(indicacao.phone) : undefined,
+      icon: indicacao.phoneWhatsapp ? <WhatsAppIcon size={16} /> : undefined,
+    },
+    indicacao.instagram && {
+      label: "Instagram",
+      value: `@${normalizeInstagram(indicacao.instagram)}`,
+      href: instagramUrl(indicacao.instagram) ?? undefined,
+    },
+  ] as (InfoRow | false | null | "")[]).filter((row): row is InfoRow => Boolean(row));
 
   const location = [indicacao.address, indicacao.neighborhood, indicacao.city]
     .filter(Boolean)
@@ -126,7 +144,7 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
             <div className="flex flex-wrap gap-2 border-t border-line pt-4">
               {location && <InfoPill label="Local" value={location} />}
               {infoRows.map((row) => (
-                <InfoPill key={row.label} label={row.label} value={row.value} />
+                <InfoPill key={row.label} label={row.label} value={row.value} href={row.href} icon={row.icon} />
               ))}
               <InfoPill label="Indicado por" value={indicacao.author.name} />
             </div>
@@ -182,10 +200,33 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
   );
 }
 
-function InfoPill({ label, value }: { label: string; value: string }) {
+function InfoPill({
+  label,
+  value,
+  href,
+  icon,
+}: {
+  label: string;
+  value: string;
+  href?: string;
+  icon?: React.ReactNode;
+}) {
   return (
     <span className="rounded-full bg-background px-3.5 py-1.5 text-sm text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-      <span className="font-semibold text-foreground">{label}:</span> {value}
+      <span className="font-semibold text-foreground">{label}:</span>{" "}
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-semibold underline transition-colors hover:text-foreground"
+        >
+          {icon}
+          {value}
+        </a>
+      ) : (
+        value
+      )}
     </span>
   );
 }

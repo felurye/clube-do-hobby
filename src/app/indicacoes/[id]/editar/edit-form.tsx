@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { updateIndicacaoAction } from "./actions";
+import LocationContactFields from "../../location-contact-fields";
 import type { Category, Indicacao } from "@prisma/client";
 
 export default function EditIndicacaoForm({
@@ -17,11 +18,6 @@ export default function EditIndicacaoForm({
     title: indicacao.title,
     categoryId: indicacao.categoryId,
     description: indicacao.description,
-    address: indicacao.address ?? "",
-    neighborhood: indicacao.neighborhood ?? "",
-    city: indicacao.city ?? "",
-    phone: indicacao.phone ?? "",
-    instagram: indicacao.instagram ?? "",
   });
 
   function setField<K extends keyof typeof fields>(key: K, value: string) {
@@ -33,10 +29,14 @@ export default function EditIndicacaoForm({
       action={formAction}
       className="mt-6 flex flex-col gap-4 rounded-xl border border-line p-6"
     >
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">Campos com * são obrigatórios.</p>
+
       <input type="hidden" name="id" defaultValue={indicacao.id} />
 
       <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-        Nome
+        <span>
+          Nome <span aria-hidden="true" className="text-red-700 dark:text-red-400">*</span>
+        </span>
         <input
           name="title"
           type="text"
@@ -49,7 +49,9 @@ export default function EditIndicacaoForm({
       </label>
 
       <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-        Categoria
+        <span>
+          Categoria <span aria-hidden="true" className="text-red-700 dark:text-red-400">*</span>
+        </span>
         <select
           name="categoryId"
           required
@@ -66,7 +68,9 @@ export default function EditIndicacaoForm({
       </label>
 
       <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-        Descrição
+        <span>
+          Descrição <span aria-hidden="true" className="text-red-700 dark:text-red-400">*</span>
+        </span>
         <textarea
           name="description"
           required
@@ -78,62 +82,17 @@ export default function EditIndicacaoForm({
         />
       </label>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-          Endereço
-          <input
-            name="address"
-            type="text"
-            maxLength={200}
-            value={fields.address}
-            onChange={(e) => setField("address", e.target.value)}
-            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-          Bairro/cidade
-          <input
-            name="neighborhood"
-            type="text"
-            maxLength={200}
-            placeholder="Bairro"
-            value={fields.neighborhood}
-            onChange={(e) => setField("neighborhood", e.target.value)}
-            className="mb-1 rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
-          />
-          <input
-            name="city"
-            type="text"
-            maxLength={200}
-            placeholder="Cidade"
-            value={fields.city}
-            onChange={(e) => setField("city", e.target.value)}
-            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-          Telefone
-          <input
-            name="phone"
-            type="text"
-            maxLength={200}
-            value={fields.phone}
-            onChange={(e) => setField("phone", e.target.value)}
-            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-          Instagram
-          <input
-            name="instagram"
-            type="text"
-            maxLength={200}
-            value={fields.instagram}
-            onChange={(e) => setField("instagram", e.target.value)}
-            className="rounded-md border border-line bg-surface px-3 py-2.5 text-foreground outline-none transition-colors focus:border-zinc-400"
-          />
-        </label>
-      </div>
+      <LocationContactFields
+        initial={{
+          address: indicacao.address ?? "",
+          city: indicacao.city ?? "",
+          neighborhood: indicacao.neighborhood ?? "",
+          phone: indicacao.phone ?? "",
+          phoneWhatsapp: indicacao.phoneWhatsapp,
+          instagram: indicacao.instagram ?? "",
+          serviceTypes: indicacao.serviceTypes,
+        }}
+      />
 
       {state?.status === "error" && (
         <p className="text-sm text-red-600 dark:text-red-400">{state.message}</p>

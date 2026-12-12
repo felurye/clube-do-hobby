@@ -33,11 +33,11 @@ model User {
   role         Role     @default(MEMBER)
   createdAt    DateTime @default(now())
 
-  indicacoes       Indicacao[]
-  reviews          Review[]
-  comments         Comment[]
-  reportsFiled     Report[]      @relation("ReportsFiled")
-  reportsResolved  Report[]      @relation("ReportsResolved")
+  indicacoes        Indicacao[]
+  reviews           Review[]
+  comments          Comment[]
+  reportsFiled      Report[]    @relation("ReportsFiled")
+  reportsResolved   Report[]    @relation("ReportsResolved")
   categoriesCreated Category[]
 
   @@map("users")
@@ -58,16 +58,20 @@ model Category {
 }
 
 model Indicacao {
-  id           String   @id @default(cuid())
-  title        String
-  description  String
-  address      String?
-  neighborhood String?
-  city         String?
-  phone        String?
-  instagram    String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String        @id @default(cuid())
+  title         String
+  description   String
+  address       String?
+  neighborhood  String?
+  city          String?
+  /// Só dígitos (DDD + número); a máscara é aplicada na tela.
+  phone         String?
+  phoneWhatsapp Boolean       @default(false)
+  /// Nome de usuário em minúsculas, sem "@".
+  instagram     String?
+  serviceTypes  ServiceType[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
   categoryId String
   category   Category @relation(fields: [categoryId], references: [id])
@@ -119,11 +123,11 @@ model Comment {
 }
 
 model Report {
-  id         String            @id @default(cuid())
+  id         String           @id @default(cuid())
   targetType ReportTargetType
   reason     String
-  status     ReportStatus      @default(PENDING)
-  createdAt  DateTime          @default(now())
+  status     ReportStatus     @default(PENDING)
+  createdAt  DateTime         @default(now())
   resolvedAt DateTime?
 
   indicacaoId String?
@@ -140,4 +144,10 @@ model Report {
 
   @@index([status])
   @@map("reports")
+}
+
+enum ServiceType {
+  REMOTO
+  PRESENCIAL
+  DOMICILIO
 }

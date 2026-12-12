@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { isValidInstagram, normalizeInstagram } from "./instagram";
+import { isValidPhone, phoneDigits } from "./phone";
 
 export const registerSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome."),
@@ -22,9 +24,20 @@ export const indicacaoSchema = z.object({
   address: optionalText,
   neighborhood: optionalText,
   city: optionalText,
-  phone: optionalText,
-  instagram: optionalText,
-});
+  // Salvo só com dígitos; a máscara é só de tela.
+  phone: optionalText
+    .transform((value) => (value ? phoneDigits(value) || undefined : undefined))
+    .refine((value) => !value || isValidPhone(value), "Informe o telefone com DDD, ex: (85) 98765-4321."),
+  phoneWhatsapp: z.boolean(),
+  // Salvo em minúsculas e sem "@".
+  instagram: optionalText
+    .transform((value) => (value ? normalizeInstagram(value) || undefined : undefined))
+    .refine(
+      (value) => !value || isValidInstagram(value),
+      "Instagram inválido: use só letras, números, ponto e sublinhado (até 30), sem o @.",
+    ),
+  serviceTypes: z.array(z.enum(["REMOTO", "PRESENCIAL", "DOMICILIO"])),
+}).transform((data) => ({ ...data, phoneWhatsapp: data.phoneWhatsapp && Boolean(data.phone) }));
 
 export type IndicacaoInput = z.infer<typeof indicacaoSchema>;
 

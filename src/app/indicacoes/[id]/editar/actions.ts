@@ -39,7 +39,9 @@ export async function updateIndicacaoAction(
     neighborhood: formData.get("neighborhood"),
     city: formData.get("city"),
     phone: formData.get("phone"),
+    phoneWhatsapp: formData.get("phoneWhatsapp") === "on",
     instagram: formData.get("instagram"),
+    serviceTypes: formData.getAll("serviceTypes"),
   });
 
   if (!parsed.success) {

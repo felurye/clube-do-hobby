@@ -1,4 +1,10 @@
-import type { Prisma } from "@prisma/client";
+import type { Prisma, ServiceType } from "@prisma/client";
+
+export const SERVICE_TYPE_LABELS: Record<ServiceType, string> = {
+  PRESENCIAL: "Presencial",
+  REMOTO: "Remoto",
+  DOMICILIO: "A domicílio",
+};
 
 export function buildIndicacaoWhere({
   categoryId,
