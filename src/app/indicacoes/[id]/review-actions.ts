@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { reviewSchema, commentSchema } from "@/lib/validation";
 
-export type ReviewState = { error: string } | null;
+export type ReviewState = { error: string } | { ok: true } | null;
 
 export async function submitReviewAction(
   _prevState: ReviewState,
@@ -37,7 +37,7 @@ export async function submitReviewAction(
 
   revalidatePath(`/indicacoes/${indicacaoId}`);
   revalidatePath("/indicacoes");
-  return null;
+  return { ok: true };
 }
 
 export type CommentState = { error: string } | null;

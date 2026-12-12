@@ -134,6 +134,18 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
                 {recommendCount}/{reviewCount} recomendam
               </span>
             )}
+            {myReview ? (
+              <a href="#sua-avaliacao" className="inline-flex items-center gap-1 font-semibold text-oliveira underline dark:text-abacate">
+                ✓ Você avaliou
+              </a>
+            ) : (
+              <a
+                href="#sua-avaliacao"
+                className="inline-flex min-h-9 items-center rounded-full bg-roma-400 px-4 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5"
+              >
+                Avaliar esta indicação
+              </a>
+            )}
           </div>
 
           <p className="whitespace-pre-wrap text-base text-zinc-700 dark:text-zinc-300">
@@ -158,7 +170,10 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
         </div>
       </div>
 
-      <div className="rounded-[22px] bg-surface p-6 sm:p-7">
+      <div
+        id="sua-avaliacao"
+        className={`scroll-mt-24 rounded-[22px] bg-surface p-6 sm:p-7 ${myReview ? "" : "border-2 border-roma-400"}`}
+      >
         <ReviewForm indicacaoId={indicacao.id} existingReview={myReview} />
       </div>
 
