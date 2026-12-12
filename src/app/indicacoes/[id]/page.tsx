@@ -10,21 +10,21 @@ import CommentForm from "./comment-form";
 import ReportButton from "@/components/ReportButton";
 import { instagramUrl, normalizeInstagram } from "@/lib/instagram";
 import { formatPhone, whatsappUrl } from "@/lib/phone";
-import { SERVICE_TYPE_LABELS } from "@/lib/indicacoes";
+import { SERVICE_TYPE_LABELS } from "@/lib/recommendations";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/indicacoes/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const indicacao = await prisma.indicacao.findUnique({ where: { id }, select: { title: true } });
-  return { title: indicacao ? `${indicacao.title} | Clube do Hobby` : "Indicação | Clube do Hobby" };
+  const recommendation = await prisma.recommendation.findUnique({ where: { id }, select: { title: true } });
+  return { title: recommendation ? `${recommendation.title} | Clube do Hobby` : "Indicação | Clube do Hobby" };
 }
 
-export default async function IndicacaoDetailPage({ params }: PageProps<"/indicacoes/[id]">) {
+export default async function RecommendationDetailPage({ params }: PageProps<"/indicacoes/[id]">) {
   const { id } = await params;
-  const [indicacao, session, categoryIds] = await Promise.all([
-    prisma.indicacao.findUnique({
+  const [recommendation, session, categoryIds] = await Promise.all([
+    prisma.recommendation.findUnique({
       where: { id },
       include: {
         category: true,
@@ -42,39 +42,39 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
     ),
   ]);
 
-  if (!indicacao) notFound();
+  if (!recommendation) notFound();
 
-  const reviewCount = indicacao.reviews.length;
+  const reviewCount = recommendation.reviews.length;
   const avgStars = reviewCount
-    ? indicacao.reviews.reduce((sum, r) => sum + r.stars, 0) / reviewCount
+    ? recommendation.reviews.reduce((sum, r) => sum + r.stars, 0) / reviewCount
     : null;
-  const recommendCount = indicacao.reviews.filter((r) => r.recommend).length;
+  const recommendCount = recommendation.reviews.filter((r) => r.recommend).length;
   const recommended = reviewCount > 0 && recommendCount * 2 >= reviewCount;
 
   const canEdit =
-    session?.user?.id === indicacao.authorId || isModeratorOrAbove(session?.user?.role);
-  const myReview = indicacao.reviews.find((r) => r.authorId === session?.user?.id) ?? null;
+    session?.user?.id === recommendation.authorId || isModeratorOrAbove(session?.user?.role);
+  const myReview = recommendation.reviews.find((r) => r.authorId === session?.user?.id) ?? null;
 
   type InfoRow = { label: string; value: string; href?: string; icon?: React.ReactNode };
   const infoRows = ([
-    indicacao.serviceTypes.length > 0 && {
+    recommendation.serviceTypes.length > 0 && {
       label: "Atendimento",
-      value: indicacao.serviceTypes.map((type) => SERVICE_TYPE_LABELS[type]).join(", "),
+      value: recommendation.serviceTypes.map((type) => SERVICE_TYPE_LABELS[type]).join(", "),
     },
-    indicacao.phone && {
-      label: indicacao.phoneWhatsapp ? "WhatsApp" : "Telefone",
-      value: formatPhone(indicacao.phone) || indicacao.phone,
-      href: indicacao.phoneWhatsapp ? whatsappUrl(indicacao.phone) : undefined,
-      icon: indicacao.phoneWhatsapp ? <WhatsAppIcon size={16} /> : undefined,
+    recommendation.phone && {
+      label: recommendation.phoneWhatsapp ? "WhatsApp" : "Telefone",
+      value: formatPhone(recommendation.phone) || recommendation.phone,
+      href: recommendation.phoneWhatsapp ? whatsappUrl(recommendation.phone) : undefined,
+      icon: recommendation.phoneWhatsapp ? <WhatsAppIcon size={16} /> : undefined,
     },
-    indicacao.instagram && {
+    recommendation.instagram && {
       label: "Instagram",
-      value: `@${normalizeInstagram(indicacao.instagram)}`,
-      href: instagramUrl(indicacao.instagram) ?? undefined,
+      value: `@${normalizeInstagram(recommendation.instagram)}`,
+      href: instagramUrl(recommendation.instagram) ?? undefined,
     },
   ] as (InfoRow | false | null | "")[]).filter((row): row is InfoRow => Boolean(row));
 
-  const location = [indicacao.address, indicacao.neighborhood, indicacao.city]
+  const location = [recommendation.address, recommendation.neighborhood, recommendation.city]
     .filter(Boolean)
     .join(", ");
 
@@ -91,13 +91,13 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
       </Link>
 
       <div className="overflow-hidden rounded-[28px] bg-surface">
-        <div className={`h-3 ${getCategoryBandClass(categoryIds, indicacao.categoryId)}`} />
+        <div className={`h-3 ${getCategoryBandClass(categoryIds, recommendation.categoryId)}`} />
         <div className="flex flex-col gap-4 p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-background px-3 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-zinc-700 dark:text-zinc-300">
-                  {indicacao.category.name}
+                  {recommendation.category.name}
                 </span>
                 {recommended && (
                   <span className="rounded-full bg-oliveira px-3 py-1 text-xs font-bold text-paper">
@@ -106,12 +106,12 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
                 )}
               </div>
               <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.1] text-foreground">
-                {indicacao.title}
+                {recommendation.title}
               </h1>
             </div>
             {canEdit && (
               <Link
-                href={`/indicacoes/${indicacao.id}/editar`}
+                href={`/indicacoes/${recommendation.id}/editar`}
                 className="shrink-0 rounded-full border-2 border-line px-5 py-2.5 text-sm font-bold text-foreground transition hover:border-zinc-400 active:scale-[0.97]"
               >
                 Editar
@@ -149,22 +149,22 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
           </div>
 
           <p className="whitespace-pre-wrap text-base text-zinc-700 dark:text-zinc-300">
-            {indicacao.description}
+            {recommendation.description}
           </p>
 
-          {(location || infoRows.length > 0 || indicacao.author.name) && (
+          {(location || infoRows.length > 0 || recommendation.author.name) && (
             <div className="flex flex-wrap gap-2 border-t border-line pt-4">
               {location && <InfoPill label="Local" value={location} />}
               {infoRows.map((row) => (
                 <InfoPill key={row.label} label={row.label} value={row.value} href={row.href} icon={row.icon} />
               ))}
-              <InfoPill label="Indicado por" value={indicacao.author.name} />
+              <InfoPill label="Indicado por" value={recommendation.author.name} />
             </div>
           )}
 
           {session?.user && (
             <div>
-              <ReportButton targetType="INDICACAO" targetId={indicacao.id} />
+              <ReportButton targetType="RECOMMENDATION" targetId={recommendation.id} />
             </div>
           )}
         </div>
@@ -174,16 +174,16 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
         id="sua-avaliacao"
         className={`scroll-mt-24 rounded-[22px] bg-surface p-6 sm:p-7 ${myReview ? "" : "border-2 border-roma-400"}`}
       >
-        <ReviewForm indicacaoId={indicacao.id} existingReview={myReview} />
+        <ReviewForm recommendationId={recommendation.id} existingReview={myReview} />
       </div>
 
       <div className="flex flex-col gap-4">
         <h2 className="font-display text-2xl font-extrabold text-foreground">
-          Comentários ({indicacao.comments.length})
+          Comentários ({recommendation.comments.length})
         </h2>
 
         <ul className="flex flex-col gap-3">
-          {indicacao.comments.map((comment) => (
+          {recommendation.comments.map((comment) => (
             <li key={comment.id} className="flex flex-col gap-2 rounded-[18px] bg-surface p-4">
               <div className="flex items-center gap-2.5">
                 <span
@@ -200,7 +200,7 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
               <ReportButton targetType="COMMENT" targetId={comment.id} />
             </li>
           ))}
-          {indicacao.comments.length === 0 && (
+          {recommendation.comments.length === 0 && (
             <li className="rounded-[18px] bg-background p-5 text-sm text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
               Nenhum comentário ainda.
             </li>
@@ -208,7 +208,7 @@ export default async function IndicacaoDetailPage({ params }: PageProps<"/indica
         </ul>
 
         <div className="rounded-[22px] bg-surface p-5">
-          <CommentForm indicacaoId={indicacao.id} />
+          <CommentForm recommendationId={recommendation.id} />
         </div>
       </div>
     </div>
