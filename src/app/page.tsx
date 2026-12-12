@@ -50,7 +50,7 @@ export default function Home() {
         </div>
 
         <div className="hidden min-w-0 flex-1 basis-[28rem] justify-center lg:flex">
-          <Logo variant="stacked" className="text-8xl" />
+          <Logo className="h-56" />
         </div>
       </section>
 
@@ -313,7 +313,7 @@ export default function Home() {
       {/* RODAPÉ */}
       <footer id="rodape" className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-12">
-          <Logo className="text-3xl" />
+          <Logo className="h-16" />
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-base">
             <a
               href="https://www.instagram.com/clubedohobby"

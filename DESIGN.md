@@ -2,11 +2,11 @@
 
 Design system do Clube do Hobby, derivado do logo da marca. Segue o formato DESIGN.md (referência: [getdesign.md](https://getdesign.md/)) para que pessoas e agentes de IA mantenham a mesma linguagem visual em todas as páginas.
 
-Os tokens vivem em [src/app/globals.css](src/app/globals.css). O logo recriado em código está em [src/components/Logo.tsx](src/components/Logo.tsx) e os arquivos originais em [public/brand/logo-rosa.png](public/brand/logo-rosa.png) (empilhado) e [public/brand/logo-rosa-vertival.png](public/brand/logo-rosa-vertival.png) (horizontal). A referência oficial de cores está em [public/brand/identidade-visual/paleta-de-cor.png](public/brand/identidade-visual/paleta-de-cor.png).
+Os tokens vivem em [src/app/globals.css](src/app/globals.css). O logo é renderizado por [src/components/Logo.tsx](src/components/Logo.tsx) a partir dos arquivos oficiais [public/brand/logo-oficial.PNG](public/brand/logo-oficial.PNG) e [public/brand/logo-oficial-rosa.PNG](public/brand/logo-oficial-rosa.PNG). A referência oficial de cores está em [public/brand/identidade-visual/paleta-de-cor.png](public/brand/identidade-visual/paleta-de-cor.png).
 
 ## Identidade
 
-O logo é um wordmark preto em serifada pesada e macia, de inspiração retrô anos 70 (terminais em gota, o "y" com cauda em bola), sobre papel creme (Algodão), com uma flor rosa (`flor`, `#E08989`) de pétalas pontudas atrás das letras, segurando o "do" em branco. A identidade visual completa soma a esse wordmark uma paleta de sete cores nomeadas (Algodão, Oliveira, Abacate, Romã, Cacau, Bombom e Suspiro) e um conjunto de formas orgânicas recortadas à mão - azeitona, abacate, romã em formato de coração, raminho de cacau, pássaro e flor - usadas como elementos decorativos. A leitura é de **clube de bairro, afetivo e artesanal**: feito à mão, acolhedor, um pouco nostálgico, sem ser infantil.
+O logo é um wordmark preto em serifada pesada e macia, de inspiração retrô anos 70 (terminais em gota, o "y" com cauda em bola), sobre papel creme (Algodão), com uma flor rosa (`#E08989`) de pétalas pontudas atrás das letras, segurando o "do" em branco. A identidade visual completa soma a esse wordmark uma paleta de sete cores nomeadas (Algodão, Oliveira, Abacate, Romã, Cacau, Bombom e Suspiro) e um conjunto de formas orgânicas recortadas à mão - azeitona, abacate, romã em formato de coração, raminho de cacau, pássaro e flor - usadas como elementos decorativos. A leitura é de **clube de bairro, afetivo e artesanal**: feito à mão, acolhedor, um pouco nostálgico, sem ser infantil.
 
 Em uma frase: **um caderno de hobbies impresso em papel creme, com tinta preta e um carimbo de flor laranja.**
 
@@ -120,7 +120,7 @@ Classes: `font-display` e `font-sans` (padrão do `body`). `h1`, `h2` e `h3` já
 
 | Uso                       | Classe                           | Fonte    | Peso |
 | ------------------------- | -------------------------------- | -------- | ---- |
-| Logo no hero              | `text-6xl sm:text-8xl`           | Display  | 900  |
+| Logo no hero              | `h-56` (imagem)                  | -        | -    |
 | Título de página (`h1`)   | `text-3xl` a `text-4xl`          | Display  | 800  |
 | Título de seção (`h2`)    | `text-3xl` com flor ao lado      | Display  | 700  |
 | Título de card            | `font-display text-lg font-bold` | Display  | 700  |
@@ -165,21 +165,16 @@ O componente `Flower` (em `Logo.tsx`) desenha a flor de 8 pétalas do logo em SV
 
 - **Decoração de seção**: flores grandes, cortadas pela borda, em `text-roma-400` com `opacity-15` a `opacity-25` (aplique a opacidade no SVG inteiro, não na cor, para as pétalas não se sobreporem visualmente).
 - **Marcador de título**: flor de 24px antes do `h2` de seção.
-- **Favicon**: flor rosa (`flor`) com miolo de tinta sobre creme ([src/app/icon.tsx](src/app/icon.tsx)).
+- **Favicon**: flor rosa (`#E08989`) com miolo de tinta sobre creme ([src/app/icon.tsx](src/app/icon.tsx)).
 - Não use mais de duas flores decorativas por tela.
 
 ## Logo
 
-`<Logo />` recria o wordmark em código (Fraunces 900 + flor rosa `text-flor` atrás das letras, com "do" em `white`), funcionando nos dois temas.
+`<Logo />` usa os PNGs oficiais recortados (`public/brand/logo-site.png` e `logo-site-rosa.png`, sem a margem transparente). No tema claro mostra a versão com flor rosa; no tema escuro, a versão com contorno rosa (estilo adesivo), para as letras pretas não sumirem no fundo.
 
-| Variante   | Uso                                   |
-| ---------- | ------------------------------------- |
-| `inline`   | Header e espaços horizontais          |
-| `stacked`  | Hero da home, telas de destaque       |
+O tamanho é controlado por uma classe de altura (`className="h-12"`); a largura acompanha a proporção. Usos atuais: header `h-11 sm:h-12`, hero `h-56`, rodapé `h-16`.
 
-O tamanho é controlado por `font-size` (`className="text-2xl"`), tudo escala em `em`. Os PNGs originais ficam em `public/brand/logo-rosa.png` e `public/brand/logo-rosa-vertival.png` para usos externos (redes sociais, materiais impressos), sempre sobre fundo claro.
-
-Não fazer: esticar, trocar a cor da flor, colocar a flor sem o "do" no lugar do logo inteiro, ou usar o PNG sobre fundo escuro.
+Não fazer: esticar, trocar a cor da flor, colocar a flor sem o "do" no lugar do logo inteiro, ou usar a versão sem contorno sobre fundo escuro.
 
 ## Componentes
 

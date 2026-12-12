@@ -55,9 +55,6 @@
   --color-bombom: #e5a69e;
   --color-suspiro: #f5d3d2;
 
-  /* Rosa da flor do logo (public/brand/logo-rosa*.png) */
-  --color-flor: #e08989;
-
   /* Escala do Bombom (rosa do manual), acento da página inicial; 400 = #E5A69E exato */
   --color-bombom-50: #fcf4f3;
   --color-bombom-100: #f7e5e3;

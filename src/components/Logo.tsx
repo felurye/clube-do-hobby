@@ -1,3 +1,7 @@
+import Image from "next/image";
+import logo from "../../public/brand/logo-site.png";
+import logoRosa from "../../public/brand/logo-site-rosa.png";
+
 type FlowerProps = {
   className?: string;
   petals?: number;
@@ -23,48 +27,16 @@ export function Flower({ className, petals = 8 }: FlowerProps) {
   );
 }
 
-type LogoProps = {
-  variant?: "inline" | "stacked";
-  className?: string;
-};
-
 /**
- * Wordmark do Clube do Hobby recriado em código (Fraunces + flor SVG), a partir
- * de public/brand/logo-rosa*.png: flor rosa atrás das letras segurando o "do".
- * Funciona em qualquer fundo e nos temas claro e escuro.
+ * Logo oficial (public/brand/logo-oficial*.PNG, recortado em logo-site*.png).
+ * No tema escuro usa a versão com contorno rosa, para as letras pretas não sumirem no fundo.
+ * O tamanho vem de uma classe de altura (ex: "h-12").
  */
-export default function Logo({ variant = "inline", className = "" }: LogoProps) {
-  const display = "font-display [font-variation-settings:'SOFT'_100,'WONK'_1]";
-
-  // -z-10 dentro do `isolate` do wrapper: a flor fica atrás das letras, mas não some atrás do fundo.
-  const doMark = (position: string, text: string) => (
-    <span className={`absolute -z-10 flex items-center justify-center ${position}`} aria-hidden="true">
-      <Flower className="absolute inset-0 h-full w-full text-flor" />
-      <span className={`relative font-bold leading-none text-white ${text}`}>do</span>
-    </span>
-  );
-
-  if (variant === "stacked") {
-    return (
-      <span
-        className={`relative isolate inline-flex flex-col items-start leading-[0.85] text-foreground ${display} font-black ${className}`}
-      >
-        <span>Clube</span>
-        <span className="pl-[0.75em]">Hobby</span>
-        {doMark("left-[2.45em] top-[-0.05em] h-[1.6em] w-[1.6em]", "text-[0.4em]")}
-      </span>
-    );
-  }
-
+export default function Logo({ className = "h-12" }: { className?: string }) {
   return (
-    <span
-      className={`relative isolate inline-flex items-center leading-none text-foreground ${display} font-black ${className}`}
-    >
-      Clube
-      <span className="relative h-[1em] w-[0.95em]">
-        {doMark("left-1/2 top-1/2 h-[1.75em] w-[1.75em] -translate-x-1/2 -translate-y-1/2", "text-[0.5em]")}
-      </span>
-      Hobby
-    </span>
+    <>
+      <Image src={logo} alt="Clube do Hobby" loading="eager" className={`w-auto dark:hidden ${className}`} />
+      <Image src={logoRosa} alt="Clube do Hobby" loading="eager" className={`hidden w-auto dark:block ${className}`} />
+    </>
   );
 }

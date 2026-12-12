@@ -92,9 +92,9 @@ export default async function Header() {
       <Link
         href="/"
         aria-label="Clube do Hobby - página inicial"
-        className="shrink-0 text-xl sm:text-2xl"
+        className="shrink-0"
       >
-        <Logo />
+        <Logo className="h-11 sm:h-12" />
       </Link>
 
       {/* Desktop */}
