@@ -84,14 +84,17 @@ export default async function RecommendationDetailPage({ params }: PageProps<"/i
                 {recommendation.title}
               </h1>
             </div>
-            {canEdit && (
-              <Link
-                href={`/indicacoes/${recommendation.id}/editar`}
-                className="shrink-0 rounded-full border-2 border-line px-5 py-2.5 text-sm font-bold text-foreground transition hover:border-zinc-400 active:scale-[0.97]"
-              >
-                Editar
-              </Link>
-            )}
+            <div className="flex shrink-0 items-center gap-2">
+              <ShareLinkButton path={`/i/${recommendation.shareToken}`} />
+              {canEdit && (
+                <Link
+                  href={`/indicacoes/${recommendation.id}/editar`}
+                  className="rounded-full border-2 border-line px-5 py-2.5 text-sm font-bold text-foreground transition hover:border-zinc-400 active:scale-[0.97]"
+                >
+                  Editar
+                </Link>
+              )}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-zinc-700 dark:text-zinc-300">
@@ -129,10 +132,11 @@ export default async function RecommendationDetailPage({ params }: PageProps<"/i
 
           <RecommendationInfoPills recommendation={recommendation} authorName={recommendation.author.name} />
 
-          <div className="flex flex-wrap items-center gap-4">
-            <ShareLinkButton path={`/i/${recommendation.shareToken}`} />
-            {session?.user && <ReportButton targetType="RECOMMENDATION" targetId={recommendation.id} />}
-          </div>
+          {session?.user && (
+            <div>
+              <ReportButton targetType="RECOMMENDATION" targetId={recommendation.id} />
+            </div>
+          )}
         </div>
       </div>
 
