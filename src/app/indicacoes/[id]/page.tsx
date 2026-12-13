@@ -8,10 +8,8 @@ import { getCategoryBandClass } from "@/lib/categoryColor";
 import ReviewForm from "./review-form";
 import CommentForm from "./comment-form";
 import ReportButton from "@/components/ReportButton";
-import { instagramUrl, normalizeInstagram } from "@/lib/instagram";
-import { formatPhone, whatsappUrl } from "@/lib/phone";
-import { SERVICE_TYPE_LABELS } from "@/lib/recommendations";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
+import RecommendationInfoPills, { StarIcon } from "@/components/RecommendationInfoPills";
+import ShareLinkButton from "@/components/ShareLinkButton";
 
 export async function generateMetadata({
   params,
@@ -54,29 +52,6 @@ export default async function RecommendationDetailPage({ params }: PageProps<"/i
   const canEdit =
     session?.user?.id === recommendation.authorId || isModeratorOrAbove(session?.user?.role);
   const myReview = recommendation.reviews.find((r) => r.authorId === session?.user?.id) ?? null;
-
-  type InfoRow = { label: string; value: string; href?: string; icon?: React.ReactNode };
-  const infoRows = ([
-    recommendation.serviceTypes.length > 0 && {
-      label: "Atendimento",
-      value: recommendation.serviceTypes.map((type) => SERVICE_TYPE_LABELS[type]).join(", "),
-    },
-    recommendation.phone && {
-      label: recommendation.phoneWhatsapp ? "WhatsApp" : "Telefone",
-      value: formatPhone(recommendation.phone) || recommendation.phone,
-      href: recommendation.phoneWhatsapp ? whatsappUrl(recommendation.phone) : undefined,
-      icon: recommendation.phoneWhatsapp ? <WhatsAppIcon size={16} /> : undefined,
-    },
-    recommendation.instagram && {
-      label: "Instagram",
-      value: `@${normalizeInstagram(recommendation.instagram)}`,
-      href: instagramUrl(recommendation.instagram) ?? undefined,
-    },
-  ] as (InfoRow | false | null | "")[]).filter((row): row is InfoRow => Boolean(row));
-
-  const location = [recommendation.address, recommendation.neighborhood, recommendation.city]
-    .filter(Boolean)
-    .join(", ");
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-6 py-10 sm:py-14">
@@ -152,28 +127,12 @@ export default async function RecommendationDetailPage({ params }: PageProps<"/i
             {recommendation.description}
           </p>
 
-          {(location || infoRows.length > 0 || recommendation.author.name) && (
-            <div className="flex flex-wrap gap-2 border-t border-line pt-4">
-              {location && (
-                <InfoPill
-                  label="Local"
-                  value={location}
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`}
-                  icon={<MapPinIcon />}
-                />
-              )}
-              {infoRows.map((row) => (
-                <InfoPill key={row.label} label={row.label} value={row.value} href={row.href} icon={row.icon} />
-              ))}
-              <InfoPill label="Indicado por" value={recommendation.author.name} />
-            </div>
-          )}
+          <RecommendationInfoPills recommendation={recommendation} authorName={recommendation.author.name} />
 
-          {session?.user && (
-            <div>
-              <ReportButton targetType="RECOMMENDATION" targetId={recommendation.id} />
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-4">
+            <ShareLinkButton path={`/i/${recommendation.shareToken}`} />
+            {session?.user && <ReportButton targetType="RECOMMENDATION" targetId={recommendation.id} />}
+          </div>
         </div>
       </div>
 
@@ -219,53 +178,5 @@ export default async function RecommendationDetailPage({ params }: PageProps<"/i
         </div>
       </div>
     </div>
-  );
-}
-
-function InfoPill({
-  label,
-  value,
-  href,
-  icon,
-}: {
-  label: string;
-  value: string;
-  href?: string;
-  icon?: React.ReactNode;
-}) {
-  return (
-    <span className="rounded-full bg-background px-3.5 py-1.5 text-sm text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-      <span className="font-semibold text-foreground">{label}:</span>{" "}
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold underline transition-colors hover:text-foreground"
-        >
-          {icon}
-          {value}
-        </a>
-      ) : (
-        value
-      )}
-    </span>
-  );
-}
-
-function StarIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-roma-600" aria-hidden="true">
-      <path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" />
-    </svg>
-  );
-}
-
-function MapPinIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
   );
 }

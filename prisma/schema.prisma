@@ -70,6 +70,8 @@ model Recommendation {
   /// Nome de usuário em minúsculas, sem "@".
   instagram     String?
   serviceTypes  ServiceType[]
+  /// Token aleatório do link público (/i/<token>); não usar o id, que é previsível.
+  shareToken    String        @unique @default(dbgenerated("(gen_random_uuid())::text"))
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
